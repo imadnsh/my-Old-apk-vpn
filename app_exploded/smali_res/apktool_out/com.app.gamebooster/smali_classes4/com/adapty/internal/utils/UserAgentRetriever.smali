@@ -1,0 +1,154 @@
+.class public final Lcom/adapty/internal/utils/UserAgentRetriever;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0010\u000e\n\u0002\u0008\u0006\u0008\u0001\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u00a2\u0006\u0004\u0008\u0004\u0010\u0005J\u000f\u0010\u0007\u001a\u00020\u0006H\u0002\u00a2\u0006\u0004\u0008\u0007\u0010\u0008R\u0014\u0010\u0003\u001a\u00020\u00028\u0002X\u0082\u0004\u00a2\u0006\u0006\n\u0004\u0008\u0003\u0010\tR\u0014\u0010\u000b\u001a\u00020\n8\u0002X\u0082\u0004\u00a2\u0006\u0006\n\u0004\u0008\u000b\u0010\u000cR(\u0010\u000f\u001a\u0004\u0018\u00010\r2\u0008\u0010\u000e\u001a\u0004\u0018\u00010\r8F@BX\u0086\u000e\u00a2\u0006\u000c\n\u0004\u0008\u000f\u0010\u0010\u001a\u0004\u0008\u0011\u0010\u0012\u00a8\u0006\u0013"
+    }
+    d2 = {
+        "Lcom/adapty/internal/utils/UserAgentRetriever;",
+        "",
+        "Landroid/content/Context;",
+        "appContext",
+        "<init>",
+        "(Landroid/content/Context;)V",
+        "LTi2;",
+        "retrieveUserAgent",
+        "()V",
+        "Landroid/content/Context;",
+        "Ljava/util/concurrent/locks/ReentrantReadWriteLock;",
+        "lock",
+        "Ljava/util/concurrent/locks/ReentrantReadWriteLock;",
+        "",
+        "<set-?>",
+        "userAgent",
+        "Ljava/lang/String;",
+        "getUserAgent",
+        "()Ljava/lang/String;",
+        "adapty_release"
+    }
+    k = 0x1
+    mv = {
+        0x1,
+        0x8,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# instance fields
+.field private final appContext:Landroid/content/Context;
+
+.field private final lock:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+
+.field private volatile userAgent:Ljava/lang/String;
+
+
+# direct methods
+.method public constructor <init>(Landroid/content/Context;)V
+    .locals 1
+
+    const-string v0, "appContext"
+
+    invoke-static {p1, v0}, Lbz0;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/adapty/internal/utils/UserAgentRetriever;->appContext:Landroid/content/Context;
+
+    new-instance p1, Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+
+    invoke-direct {p1}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;-><init>()V
+
+    iput-object p1, p0, Lcom/adapty/internal/utils/UserAgentRetriever;->lock:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+
+    invoke-direct {p0}, Lcom/adapty/internal/utils/UserAgentRetriever;->retrieveUserAgent()V
+
+    return-void
+.end method
+
+.method public static final synthetic access$getAppContext$p(Lcom/adapty/internal/utils/UserAgentRetriever;)Landroid/content/Context;
+    .locals 0
+
+    iget-object p0, p0, Lcom/adapty/internal/utils/UserAgentRetriever;->appContext:Landroid/content/Context;
+
+    return-object p0
+.end method
+
+.method public static final synthetic access$getLock$p(Lcom/adapty/internal/utils/UserAgentRetriever;)Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+    .locals 0
+
+    iget-object p0, p0, Lcom/adapty/internal/utils/UserAgentRetriever;->lock:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+
+    return-object p0
+.end method
+
+.method public static final synthetic access$setUserAgent$p(Lcom/adapty/internal/utils/UserAgentRetriever;Ljava/lang/String;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/adapty/internal/utils/UserAgentRetriever;->userAgent:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method private final retrieveUserAgent()V
+    .locals 2
+
+    new-instance v0, Lcom/adapty/internal/utils/UserAgentRetriever$retrieveUserAgent$1;
+
+    invoke-direct {v0, p0}, Lcom/adapty/internal/utils/UserAgentRetriever$retrieveUserAgent$1;-><init>(Lcom/adapty/internal/utils/UserAgentRetriever;)V
+
+    new-instance v1, LFz0;
+
+    invoke-direct {v1, v0}, LFz0;-><init>(Lte0;)V
+
+    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final getUserAgent()Ljava/lang/String;
+    .locals 2
+
+    :try_start_0
+    iget-object v0, p0, Lcom/adapty/internal/utils/UserAgentRetriever;->lock:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->readLock()Ljava/util/concurrent/locks/ReentrantReadWriteLock$ReadLock;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantReadWriteLock$ReadLock;->lock()V
+
+    iget-object v0, p0, Lcom/adapty/internal/utils/UserAgentRetriever;->userAgent:Ljava/lang/String;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    iget-object v1, p0, Lcom/adapty/internal/utils/UserAgentRetriever;->lock:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->readLock()Ljava/util/concurrent/locks/ReentrantReadWriteLock$ReadLock;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/util/concurrent/locks/ReentrantReadWriteLock$ReadLock;->unlock()V
+
+    return-object v0
+
+    :catchall_0
+    move-exception v0
+
+    iget-object v1, p0, Lcom/adapty/internal/utils/UserAgentRetriever;->lock:Ljava/util/concurrent/locks/ReentrantReadWriteLock;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/locks/ReentrantReadWriteLock;->readLock()Ljava/util/concurrent/locks/ReentrantReadWriteLock$ReadLock;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/util/concurrent/locks/ReentrantReadWriteLock$ReadLock;->unlock()V
+
+    throw v0
+.end method

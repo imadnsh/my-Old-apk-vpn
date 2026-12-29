@@ -1,0 +1,80 @@
+.class public final Lcom/adapty/ui/internal/ui/element/BlurProvider;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\u0008\u0007\u0008\u0000\u0018\u00002\u00020\u0001B\u0015\u0012\u000c\u0010\u0004\u001a\u0008\u0012\u0004\u0012\u00020\u00030\u0002\u00a2\u0006\u0004\u0008\u0005\u0010\u0006R\u001d\u0010\u0004\u001a\u0008\u0012\u0004\u0012\u00020\u00030\u00028\u0006\u00a2\u0006\u000c\n\u0004\u0008\u0004\u0010\u0007\u001a\u0004\u0008\u0008\u0010\t\u00a8\u0006\n"
+    }
+    d2 = {
+        "Lcom/adapty/ui/internal/ui/element/BlurProvider;",
+        "",
+        "Ld02;",
+        "",
+        "radius",
+        "<init>",
+        "(Ld02;)V",
+        "Ld02;",
+        "getRadius",
+        "()Ld02;",
+        "adapty-ui_release"
+    }
+    k = 0x1
+    mv = {
+        0x1,
+        0x8,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# instance fields
+.field private final radius:Ld02;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ld02;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Ld02;)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ld02;",
+            ")V"
+        }
+    .end annotation
+
+    const-string v0, "radius"
+
+    invoke-static {p1, v0}, Lbz0;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/adapty/ui/internal/ui/element/BlurProvider;->radius:Ld02;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final getRadius()Ld02;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ld02;"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lcom/adapty/ui/internal/ui/element/BlurProvider;->radius:Ld02;
+
+    return-object v0
+.end method
