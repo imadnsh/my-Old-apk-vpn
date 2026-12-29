@@ -1,204 +1,188 @@
-name: Fetch & Unpack Everything (ExitLag)
+name: Explode Unpacked Bundles Into Repo
 
 on:
   workflow_dispatch:
     inputs:
-      package_name:
-        description: "Android package name"
-        required: true
-        default: "com.exitlag.gamebooster"
-      format:
-        description: "Preferred format (APK or XAPK)"
-        required: true
-        default: "APK"
-      branch:
-        description: "Target branch for summary/report"
-        required: true
-        default: "main"
       release_tag:
-        description: "Release tag to store raw + unpacked bundles"
-        required: false
-        default: "exitlag-unpacked"
-      jadx_version:
-        description: "JADX release version to install (e.g. 1.5.1)"
+        description: "Release tag containing the tar.gz assets"
         required: true
-        default: "1.5.1"
+        default: "exitlag-unpacked"
+      target_branch:
+        description: "Branch to push exploded files to"
+        required: true
+        default: "unpacked-tree"
+      dest_root:
+        description: "Root folder inside the repo"
+        required: true
+        default: "app_exploded"
+      scrub_term:
+        description: "App name/term to scrub from paths, filenames, and text inside the repo"
+        required: true
+        default: "exitlag"
+      replacement_term:
+        description: "Replacement word for scrubbed occurrences"
+        required: true
+        default: "app"
+      max_file_mb:
+        description: "Skip single files larger than this (MB)"
+        required: true
+        default: "90"
+      batch_size:
+        description: "Number of files per git commit batch"
+        required: true
+        default: "1500"
 
 permissions:
   contents: write
 
 jobs:
-  unpack-all:
+  explode:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout branch
+      - name: Checkout or create target branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.branch }}
+          fetch-depth: 1
+        continue-on-error: true
 
-      - name: Setup Java 17 & unzip
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Download APK (with XAPK fallback)
+      - name: Prepare target branch & purge old app entries
         shell: bash
         env:
-          PKG: ${{ inputs.package_name }}
-          FMT: ${{ inputs.format }}
+          BRANCH: ${{ inputs.target_branch }}
+          SCRUB_TERM: ${{ inputs.scrub_term }}
         run: |
           set -euo pipefail
-          UA="Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Mobile Safari/537.36"
-
-          try_dl() {
-            local type="$1"
-            local out="$2"
-            local url="https://d.apkpure.com/b/${type}/${PKG}?version=latest"
-            echo "Trying: $url"
-            curl -fSL --retry 2 --retry-delay 2 --max-time 240 -A "$UA" -o "$out" "$url" || return 1
-            file "$out" || true
-            if [ "$(head -c 2 "$out" || true)" = "PK" ]; then
-              echo "VALID_TYPE=$type" > dl.meta
-              echo "RAW_FILE=$out" >> dl.meta
-              return 0
-            fi
-            return 1
-          }
-
-          if [ "$FMT" = "XAPK" ]; then
-            try_dl "XAPK" "exitlag.xapk" || try_dl "APK" "exitlag.apk"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --heads origin "$BRANCH" | grep -q "$BRANCH"; then
+            git fetch origin "$BRANCH"
+            git checkout -B "$BRANCH" "origin/$BRANCH"
           else
-            try_dl "APK" "exitlag.apk" || try_dl "XAPK" "exitlag.xapk"
+            git checkout --orphan "$BRANCH"
+            git rm -rf . >/dev/null 2>&1 || true
           fi
 
-          if [ ! -f dl.meta ]; then
-            echo "ERROR: Downloaded file is not a valid ZIP/APK/XAPK."
-            exit 1
+          # حذف أي مجلدات أو ملفات قديمة في الفرع تحتوي اسم التطبيق
+          if [ -n "$SCRUB_TERM" ]; then
+            while IFS= read -r -d '' old_path; do
+              git rm -rf --ignore-unmatch "$old_path" >/dev/null 2>&1 || true
+              rm -rf "$old_path"
+            done < <(find . -maxdepth 4 -iname "*${SCRUB_TERM}*" -not -path './.git*' -print0)
           fi
-          cat dl.meta
 
-      - name: Install apktool & JADX
-        shell: bash
-        env:
-          JADX_VER: ${{ inputs.jadx_version }}
-        run: |
-          set -euo pipefail
-          mkdir -p tools/apktool tools/jadx
-
-          # apktool (wrapper + jar)
-          curl -fSL "https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/linux/apktool" -o tools/apktool/apktool
-          chmod +x tools/apktool/apktool
-          APKTOOL_JAR_URL=$(curl -sL "https://api.github.com/repos/iBotPeaches/Apktool/releases/latest" \
-            | grep -Eo 'https://[^"]+apktool_[^"]+\.jar' | head -n 1)
-          curl -fSL "$APKTOOL_JAR_URL" -o tools/apktool/apktool.jar
-
-          # JADX
-          curl -fSL "https://github.com/skylot/jadx/releases/download/v${JADX_VER}/jadx-${JADX_VER}.zip" -o jadx.zip
-          unzip -q -o jadx.zip -d tools/jadx
-          chmod +x tools/jadx/bin/jadx tools/jadx/bin/jadx-gui || true
-
-      - name: Unpack raw, splits, smali, and Java (classes*.dex)
-        shell: bash
-        env:
-          JADX_VER: ${{ inputs.jadx_version }}
-        run: |
-          set -euo pipefail
-          source dl.meta
-          rm -rf work
-          mkdir -p work/raw_unzip work/splits work/apktool_out work/jadx_out work/reports
-
-          unzip -q -o "$RAW_FILE" -d work/raw_unzip
-          unzip -l "$RAW_FILE" > work/reports/raw_zip_list.txt
-          sha256sum "$RAW_FILE" > work/reports/raw_sha256.txt
-
-          # جمع كل ملفات APK المراد فكها (الملف الرئيسي + أي split داخلي)
-          APK_TARGETS=()
-          if [[ "$RAW_FILE" == *.apk ]]; then
-            APK_TARGETS+=("$RAW_FILE")
-          fi
-          while IFS= read -r -d '' subapk; do
-            APK_TARGETS+=("$subapk")
-          done < <(find work/raw_unzip -type f -name "*.apk" -print0)
-
-          export PATH="$PWD/tools/apktool:$PWD/tools/jadx/bin:$PATH"
-
-          for apk in "${APK_TARGETS[@]}"; do
-            base=$(basename "$apk" .apk)
-            echo "=== Unpacking APK: $apk ==="
-
-            unzip -q -o "$apk" -d "work/splits/$base"
-            apktool d -f "$apk" -o "work/apktool_out/$base" || true
-
-            # فك classes*.dex إلى Java عبر JADX
-            shopt -s nullglob
-            dex_files=("work/splits/$base"/classes*.dex)
-            if [ ${#dex_files[@]} -gt 0 ]; then
-              jadx -d "work/jadx_out/$base" --deobf --threads-count 4 "${dex_files[@]}" || true
-            fi
-          done
-
-          # فحص سريع للنصوص/الروابط في Java و smali و .so
-          {
-            echo "# Quick IOC / Endpoint Scan"
-            grep -RhoE 'https?://[A-Za-z0-9./?=&_%:-]+' work/jadx_out work/apktool_out 2>/dev/null | sort -u | head -n 500 || true
-          } > work/reports/urls_found.txt
-
-          # ضغط النواتج الكاملة للرفع
-          cp "$RAW_FILE" "work/reports/$RAW_FILE"
-          tar -czf work/exitlag_raw_and_splits.tar.gz -C work raw_unzip splits reports
-          tar -czf work/exitlag_apktool_smali_res.tar.gz -C work apktool_out
-          tar -czf work/exitlag_jadx_java.tar.gz -C work jadx_out
-
-      - name: Upload Actions Artifacts (backup)
-        uses: actions/upload-artifact@v4
-        with:
-          name: exitlag-full-unpacked
-          path: |
-            work/exitlag_raw_and_splits.tar.gz
-            work/exitlag_apktool_smali_res.tar.gz
-            work/exitlag_jadx_java.tar.gz
-            work/reports/urls_found.txt
-          retention-days: 7
-
-      - name: Publish archives to GitHub Release
+      - name: Download release assets & extract archives
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           TAG: ${{ inputs.release_tag }}
+          DEST_ROOT: ${{ inputs.dest_root }}
+          MAX_MB: ${{ inputs.max_file_mb }}
         run: |
           set -euo pipefail
-          if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
-            gh release create "$TAG" --repo "$REPO" \
-              --title "ExitLag Unpacked Bundles ($TAG)" \
-              --notes "Raw archive, splits, apktool smali/res, and JADX Java sources."
-          fi
-          gh release upload "$TAG" \
-            work/exitlag_raw_and_splits.tar.gz \
-            work/exitlag_apktool_smali_res.tar.gz \
-            work/exitlag_jadx_java.tar.gz \
-            work/reports/urls_found.txt \
-            work/reports/raw_sha256.txt \
-            --repo "$REPO" --clobber
+          mkdir -p dl_assets "$DEST_ROOT/java" "$DEST_ROOT/smali_res" "$DEST_ROOT/raw_splits"
 
-      - name: Commit scan report to repo branch
+          gh release download "$TAG" --repo "$REPO" --dir dl_assets \
+            --pattern "*.tar.gz" --clobber
+
+          [ -f dl_assets/exitlag_jadx_java.tar.gz ] && \
+            tar -xzf dl_assets/exitlag_jadx_java.tar.gz -C "$DEST_ROOT/java"
+          [ -f dl_assets/exitlag_apktool_smali_res.tar.gz ] && \
+            tar -xzf dl_assets/exitlag_apktool_smali_res.tar.gz -C "$DEST_ROOT/smali_res"
+          [ -f dl_assets/exitlag_raw_and_splits.tar.gz ] && \
+            tar -xzf dl_assets/exitlag_raw_and_splits.tar.gz -C "$DEST_ROOT/raw_splits"
+
+          # استبعاد الملفات التي تتجاوز حد GitHub (100MB) وتوثيقها
+          find "$DEST_ROOT" -type f -size "+${MAX_MB}M" -print > skipped_large_files.txt
+          while IFS= read -r large_file; do
+            [ -n "$large_file" ] && rm -f "$large_file"
+          done < skipped_large_files.txt
+
+          # تجاهل ملفات .git داخل المجلدات المفكوكة إن وجدت
+          rm -rf "$DEST_ROOT"/**/.git 2>/dev/null || true
+          mv skipped_large_files.txt "$DEST_ROOT/_skipped_large_files.txt"
+
+          echo "Files before scrub: $(find "$DEST_ROOT" -type f | wc -l)"
+
+      - name: Scrub app name from paths, filenames, and text
         shell: bash
         env:
-          BRANCH: ${{ inputs.branch }}
-          PKG: ${{ inputs.package_name }}
+          DEST_ROOT: ${{ inputs.dest_root }}
+          SCRUB_TERM: ${{ inputs.scrub_term }}
+          REPLACEMENT: ${{ inputs.replacement_term }}
         run: |
           set -euo pipefail
-          mkdir -p analysis_reports
-          cp work/reports/urls_found.txt analysis_reports/exitlag_urls.txt
-          cp work/reports/raw_sha256.txt analysis_reports/exitlag_sha256.txt
+          python3 - "$DEST_ROOT" "$SCRUB_TERM" "$REPLACEMENT" <<'PY'
+          import os, re, sys
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A analysis_reports
-          if git diff --cached --quiet; then
-            echo "No report changes."
-            exit 0
-          fi
-          git commit -m "Add unpack scan report for ${PKG}"
-          git push origin HEAD:${BRANCH}
+          root, term, repl = sys.argv[1], sys.argv[2], sys.argv[3]
+          if not term:
+              sys.exit(0)
+
+          pat = re.compile(re.escape(term), re.IGNORECASE)
+          text_exts = {
+              ".java", ".kt", ".smali", ".xml", ".json", ".txt", ".md",
+              ".yml", ".yaml", ".properties", ".gradle", ".pro", ".html", ".js"
+          }
+
+          # 1) مسح المحتوى النصي
+          for dirpath, _, filenames in os.walk(root):
+              for fn in filenames:
+                  fp = os.path.join(dirpath, fn)
+                  ext = os.path.splitext(fn)[1].lower()
+                  if ext in text_exts:
+                      try:
+                          with open(fp, "r", encoding="utf-8", errors="ignore") as f:
+                              data = f.read()
+                          new_data = pat.sub(repl, data)
+                          if new_data != data:
+                              with open(fp, "w", encoding="utf-8") as f:
+                                  f.write(new_data)
+                      except OSError:
+                          pass
+
+          # 2) إعادة تسمية الملفات والمجلدات من الأعمق للأعلى
+          for dirpath, dirnames, filenames in os.walk(root, topdown=False):
+              for fn in filenames:
+                  new_fn = pat.sub(repl, fn)
+                  if new_fn != fn:
+                      src = os.path.join(dirpath, fn)
+                      dst = os.path.join(dirpath, new_fn)
+                      if not os.path.exists(dst):
+                          os.rename(src, dst)
+              for dn in dirnames:
+                  new_dn = pat.sub(repl, dn)
+                  if new_dn != dn:
+                      src = os.path.join(dirpath, dn)
+                      dst = os.path.join(dirpath, new_dn)
+                      if not os.path.exists(dst):
+                          os.rename(src, dst)
+          PY
+
+          echo "Files after scrub: $(find "$DEST_ROOT" -type f | wc -l)"
+
+      - name: Commit & push in batches
+        shell: bash
+        env:
+          BRANCH: ${{ inputs.target_branch }}
+          DEST_ROOT: ${{ inputs.dest_root }}
+          BATCH_SIZE: ${{ inputs.batch_size }}
+        run: |
+          set -euo pipefail
+          rm -rf dl_assets
+
+          mapfile -d '' files < <(find "$DEST_ROOT" -type f -print0 | sort -z)
+          total=${#files[@]}
+          idx=0
+          batch=1
+
+          while [ "$idx" -lt "$total" ]; do
+            chunk=("${files[@]:idx:BATCH_SIZE}")
+            git add -f -- "${chunk[@]}"
+            if ! git diff --cached --quiet; then
+              git commit -m "Explode batch ${batch} ($((idx + ${#chunk[@]}))/${total})"
+              git push -u origin "$BRANCH"
+            fi
+            idx=$((idx + BATCH_SIZE))
+            batch=$((batch + 1))
+          done
