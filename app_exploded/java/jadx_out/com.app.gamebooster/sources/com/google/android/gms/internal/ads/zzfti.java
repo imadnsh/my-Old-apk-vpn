@@ -1,0 +1,35 @@
+package com.google.android.gms.internal.ads;
+
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes4.dex */
+public final class zzfti extends zzihc implements zziij {
+    private static final zzfti zze;
+    private int zza;
+    private int zzb;
+    private int zzc;
+    private boolean zzd;
+
+    static {
+        zzfti zzftiVar = new zzfti();
+        zze = zzftiVar;
+        zzihc.zzbv(zzfti.class, zzftiVar);
+    }
+
+    private zzfti() {
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzihc
+    public final Object zzde(zzihb zzihbVar, Object obj, Object obj2) {
+        int ordinal = zzihbVar.ordinal();
+        if (ordinal == 2) {
+            return zzihc.zzbx(zze, "\u0004\u0004\u0000\u0000\u0001\u0004\u0004\u0000\u0000\u0000\u0001\u0004\u0002\u0004\u0003\f\u0004\u0007", new Object[]{"zza", "zzb", "zzc", "zzd"});
+        }
+        if (ordinal == 3) {
+            return new zzfti();
+        }
+        byte[] bArr = null;
+        if (ordinal != 4) {
+            return null;
+        }
+        return new zzfth(bArr);
+    }
+}
