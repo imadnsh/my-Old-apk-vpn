@@ -1,0 +1,35 @@
+.class public final LYz1;
+.super Landroid/graphics/drawable/Drawable;
+.source "SourceFile"
+
+
+# virtual methods
+.method public final draw(Landroid/graphics/Canvas;)V
+    .locals 1
+
+    const-string v0, "canvas"
+
+    invoke-static {p1, v0}, Lbz0;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public final getOpacity()I
+    .locals 1
+
+    const/4 v0, -0x1
+
+    return v0
+.end method
+
+.method public final setAlpha(I)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final setColorFilter(Landroid/graphics/ColorFilter;)V
+    .locals 0
+
+    return-void
+.end method
