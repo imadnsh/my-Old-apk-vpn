@@ -1,0 +1,22 @@
+package com.google.android.gms.cloudmessaging;
+
+import android.os.Looper;
+import android.os.Message;
+import java.util.Objects;
+
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes4.dex */
+final class zzy extends com.google.android.gms.internal.cloudmessaging.zzv {
+    final /* synthetic */ Rpc zza;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zzy(Rpc rpc, Looper looper) {
+        super(looper);
+        Objects.requireNonNull(rpc);
+        this.zza = rpc;
+    }
+
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        this.zza.zzd(message);
+    }
+}
