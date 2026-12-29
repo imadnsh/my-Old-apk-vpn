@@ -1,0 +1,18 @@
+package com.google.android.gms.internal.base;
+
+import com.google.android.gms.common.Feature;
+
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes4.dex */
+public final class zad {
+    public static final Feature zaa;
+    public static final Feature zab;
+    public static final Feature[] zac;
+
+    static {
+        Feature feature = new Feature("CLIENT_TELEMETRY", 1L);
+        zaa = feature;
+        Feature feature2 = new Feature("CLIENT_NOTIFICATION_TELEMETRY", 1L);
+        zab = feature2;
+        zac = new Feature[]{feature, feature2};
+    }
+}
