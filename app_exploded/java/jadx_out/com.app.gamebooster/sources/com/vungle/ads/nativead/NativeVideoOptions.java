@@ -1,0 +1,20 @@
+package com.vungle.ads.nativead;
+
+import androidx.annotation.Keep;
+import com.vungle.ads.internal.protos.Sdk;
+import kotlin.Metadata;
+
+@Keep
+@Metadata(m32049d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0006\b\u0007\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002R\u001e\u0010\u0003\u001a\u0004\u0018\u00010\u0004X\u0086\u000e¢\u0006\u0010\n\u0002\u0010\t\u001a\u0004\b\u0005\u0010\u0006\"\u0004\b\u0007\u0010\b¨\u0006\n"}, m32050d2 = {"Lcom/vungle/ads/nativead/NativeVideoOptions;", "", "()V", "startMuted", "", "getStartMuted", "()Ljava/lang/Boolean;", "setStartMuted", "(Ljava/lang/Boolean;)V", "Ljava/lang/Boolean;", "vungle-ads_release"}, m32051k = 1, m32052mv = {1, 7, 1}, m32054xi = Sdk.SDKMetric.SDKMetricType.AD_SHOW_TO_VALIDATION_DURATION_MS_VALUE)
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes5.dex */
+public final class NativeVideoOptions {
+    private Boolean startMuted;
+
+    public final Boolean getStartMuted() {
+        return this.startMuted;
+    }
+
+    public final void setStartMuted(Boolean bool) {
+        this.startMuted = bool;
+    }
+}

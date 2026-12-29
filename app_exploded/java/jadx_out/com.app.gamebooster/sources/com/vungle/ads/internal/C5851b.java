@@ -1,0 +1,23 @@
+package com.vungle.ads.internal;
+
+import p000.AbstractC10379bz0;
+
+/* renamed from: com.vungle.ads.internal.b */
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes5.dex */
+public final class C5851b extends EnumC5949h {
+    public C5851b() {
+        super("FINISHED", 5, 0);
+    }
+
+    @Override // com.vungle.ads.internal.EnumC5949h
+    /* renamed from: a */
+    public final boolean mo27619a(EnumC5949h enumC5949h) {
+        AbstractC10379bz0.m10865q(enumC5949h, "adState");
+        return false;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "completed";
+    }
+}
