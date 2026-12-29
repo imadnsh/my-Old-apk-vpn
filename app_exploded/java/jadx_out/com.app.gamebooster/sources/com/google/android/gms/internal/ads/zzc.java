@@ -1,0 +1,47 @@
+package com.google.android.gms.internal.ads;
+
+import androidx.media3.common.C1848C;
+import java.util.Arrays;
+import p000.AbstractC8323vk;
+
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes5.dex */
+public final class zzc {
+    public static final zzc zza = new zzc(null, new zza[0], 0, C1848C.TIME_UNSET, 0);
+    private static final zza zze = new zza(0).zzb(0);
+    private final zza[] zzf;
+    public final long zzc = 0;
+    public final int zzb = 0;
+    public final int zzd = 0;
+
+    static {
+        String str = zzfq.zza;
+        Integer.toString(1, 36);
+        Integer.toString(2, 36);
+        Integer.toString(3, 36);
+        Integer.toString(4, 36);
+    }
+
+    private zzc(Object obj, zza[] zzaVarArr, long j, long j2, int i) {
+        this.zzf = zzaVarArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && zzc.class == obj.getClass() && Arrays.equals(this.zzf, ((zzc) obj).zzf);
+    }
+
+    public final int hashCode() {
+        int i = (int) C1848C.TIME_UNSET;
+        return Arrays.hashCode(this.zzf) + (i * 961);
+    }
+
+    public final String toString() {
+        return AbstractC8323vk.m35202m("AdPlaybackState(adsId=null, adResumePositionUs=0, adGroups=[", "])");
+    }
+
+    public final zza zza(int i) {
+        return i < 0 ? zze : this.zzf[i];
+    }
+}
