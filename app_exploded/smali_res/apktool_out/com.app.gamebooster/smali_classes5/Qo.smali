@@ -1,0 +1,3 @@
+.class public final LQo;
+.super Ljava/lang/Object;
+.source "SourceFile"
