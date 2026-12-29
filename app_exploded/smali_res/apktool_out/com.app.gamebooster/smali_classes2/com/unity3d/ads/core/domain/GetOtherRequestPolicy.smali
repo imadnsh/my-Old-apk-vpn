@@ -1,0 +1,244 @@
+.class public final Lcom/unity3d/ads/core/domain/GetOtherRequestPolicy;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lcom/unity3d/ads/core/domain/GetRequestPolicy;
+
+
+# annotations
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0000\u0008\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u00a2\u0006\u0004\u0008\u0004\u0010\u0005J\t\u0010\u0006\u001a\u00020\u0007H\u0096\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004\u00a2\u0006\u0002\n\u0000\u00a8\u0006\u0008"
+    }
+    d2 = {
+        "Lcom/unity3d/ads/core/domain/GetOtherRequestPolicy;",
+        "Lcom/unity3d/ads/core/domain/GetRequestPolicy;",
+        "sessionRepository",
+        "Lcom/unity3d/ads/core/data/repository/SessionRepository;",
+        "<init>",
+        "(Lcom/unity3d/ads/core/data/repository/SessionRepository;)V",
+        "invoke",
+        "Lcom/unity3d/ads/gatewayclient/RequestPolicy;",
+        "unity-ads_defaultRelease"
+    }
+    k = 0x1
+    mv = {
+        0x2,
+        0x1,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# instance fields
+.field private final sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+
+
+# direct methods
+.method public constructor <init>(Lcom/unity3d/ads/core/data/repository/SessionRepository;)V
+    .locals 1
+
+    const-string v0, "sessionRepository"
+
+    invoke-static {p1, v0}, Lbz0;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/unity3d/ads/core/domain/GetOtherRequestPolicy;->sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public invoke()Lcom/unity3d/ads/gatewayclient/RequestPolicy;
+    .locals 11
+
+    new-instance v0, Lcom/unity3d/ads/gatewayclient/RequestPolicy;
+
+    iget-object v1, p0, Lcom/unity3d/ads/core/domain/GetOtherRequestPolicy;->sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+
+    invoke-interface {v1}, Lcom/unity3d/ads/core/data/repository/SessionRepository;->getNativeConfiguration()Lg51;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lg51;->H()Lk51;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lk51;->h()Lm51;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lm51;->l()I
+
+    move-result v1
+
+    iget-object v2, p0, Lcom/unity3d/ads/core/domain/GetOtherRequestPolicy;->sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+
+    invoke-interface {v2}, Lcom/unity3d/ads/core/data/repository/SessionRepository;->getNativeConfiguration()Lg51;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Lg51;->H()Lk51;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Lk51;->h()Lm51;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Lm51;->n()I
+
+    move-result v2
+
+    iget-object v3, p0, Lcom/unity3d/ads/core/domain/GetOtherRequestPolicy;->sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+
+    invoke-interface {v3}, Lcom/unity3d/ads/core/data/repository/SessionRepository;->getNativeConfiguration()Lg51;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Lg51;->H()Lk51;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Lk51;->h()Lm51;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Lm51;->p()I
+
+    move-result v3
+
+    iget-object v4, p0, Lcom/unity3d/ads/core/domain/GetOtherRequestPolicy;->sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+
+    invoke-interface {v4}, Lcom/unity3d/ads/core/data/repository/SessionRepository;->getNativeConfiguration()Lg51;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Lg51;->H()Lk51;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Lk51;->h()Lm51;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Lm51;->m()F
+
+    move-result v4
+
+    iget-object v5, p0, Lcom/unity3d/ads/core/domain/GetOtherRequestPolicy;->sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+
+    invoke-interface {v5}, Lcom/unity3d/ads/core/data/repository/SessionRepository;->getNativeConfiguration()Lg51;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Lg51;->H()Lk51;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Lk51;->h()Lm51;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Lm51;->o()F
+
+    move-result v5
+
+    iget-object v6, p0, Lcom/unity3d/ads/core/domain/GetOtherRequestPolicy;->sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+
+    invoke-interface {v6}, Lcom/unity3d/ads/core/data/repository/SessionRepository;->getNativeConfiguration()Lg51;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Lg51;->H()Lk51;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Lk51;->i()Lo51;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Lo51;->i()I
+
+    move-result v6
+
+    iget-object v7, p0, Lcom/unity3d/ads/core/domain/GetOtherRequestPolicy;->sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+
+    invoke-interface {v7}, Lcom/unity3d/ads/core/data/repository/SessionRepository;->getNativeConfiguration()Lg51;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Lg51;->H()Lk51;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Lk51;->i()Lo51;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Lo51;->l()I
+
+    move-result v7
+
+    iget-object v8, p0, Lcom/unity3d/ads/core/domain/GetOtherRequestPolicy;->sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+
+    invoke-interface {v8}, Lcom/unity3d/ads/core/data/repository/SessionRepository;->getNativeConfiguration()Lg51;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Lg51;->H()Lk51;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Lk51;->i()Lo51;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Lo51;->m()I
+
+    move-result v8
+
+    iget-object v9, p0, Lcom/unity3d/ads/core/domain/GetOtherRequestPolicy;->sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+
+    invoke-interface {v9}, Lcom/unity3d/ads/core/data/repository/SessionRepository;->getNativeConfiguration()Lg51;
+
+    move-result-object v9
+
+    invoke-virtual {v9}, Lg51;->H()Lk51;
+
+    move-result-object v9
+
+    invoke-virtual {v9}, Lk51;->i()Lo51;
+
+    move-result-object v9
+
+    invoke-virtual {v9}, Lo51;->k()I
+
+    move-result v9
+
+    iget-object v10, p0, Lcom/unity3d/ads/core/domain/GetOtherRequestPolicy;->sessionRepository:Lcom/unity3d/ads/core/data/repository/SessionRepository;
+
+    invoke-interface {v10}, Lcom/unity3d/ads/core/data/repository/SessionRepository;->getNativeConfiguration()Lg51;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Lg51;->H()Lk51;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Lk51;->h()Lm51;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Lm51;->q()Z
+
+    move-result v10
+
+    invoke-direct/range {v0 .. v10}, Lcom/unity3d/ads/gatewayclient/RequestPolicy;-><init>(IIIFFIIIIZ)V
+
+    return-object v0
+.end method

@@ -1,0 +1,125 @@
+.class public final Lcom/ironsource/N0;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# instance fields
+.field private final a:Lcom/ironsource/Df;
+
+.field private final b:Ljava/lang/String;
+
+.field private final c:Ljava/lang/String;
+
+.field private final d:Lcom/ironsource/i8;
+
+.field private final e:Ljava/lang/String;
+
+
+# direct methods
+.method public constructor <init>(Lcom/ironsource/Df;Ljava/lang/String;Ljava/lang/String;Lcom/ironsource/i8;Ljava/lang/String;)V
+    .locals 1
+
+    const-string v0, "recordType"
+
+    invoke-static {p1, v0}, Lbz0;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "advertiserBundleId"
+
+    invoke-static {p2, v0}, Lbz0;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "networkInstanceId"
+
+    invoke-static {p3, v0}, Lbz0;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "adProvider"
+
+    invoke-static {p4, v0}, Lbz0;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "adInstanceId"
+
+    invoke-static {p5, v0}, Lbz0;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/ironsource/N0;->a:Lcom/ironsource/Df;
+
+    iput-object p2, p0, Lcom/ironsource/N0;->b:Ljava/lang/String;
+
+    iput-object p3, p0, Lcom/ironsource/N0;->c:Ljava/lang/String;
+
+    iput-object p4, p0, Lcom/ironsource/N0;->d:Lcom/ironsource/i8;
+
+    iput-object p5, p0, Lcom/ironsource/N0;->e:Ljava/lang/String;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Lcom/ironsource/cc;)Lcom/ironsource/Mc;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/ironsource/cc<",
+            "Lcom/ironsource/N0;",
+            "Lcom/ironsource/Mc;",
+            ">;)",
+            "Lcom/ironsource/Mc;"
+        }
+    .end annotation
+
+    const-string v0, "mapper"
+
+    invoke-static {p1, v0}, Lbz0;->q(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 2
+    invoke-interface {p1, p0}, Lcom/ironsource/cc;->a(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/ironsource/Mc;
+
+    return-object p1
+.end method
+
+.method public final a()Ljava/lang/String;
+    .locals 1
+
+    .line 1
+    iget-object v0, p0, Lcom/ironsource/N0;->e:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public final b()Lcom/ironsource/i8;
+    .locals 1
+
+    iget-object v0, p0, Lcom/ironsource/N0;->d:Lcom/ironsource/i8;
+
+    return-object v0
+.end method
+
+.method public final c()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lcom/ironsource/N0;->b:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public final d()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lcom/ironsource/N0;->c:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public final e()Lcom/ironsource/Df;
+    .locals 1
+
+    iget-object v0, p0, Lcom/ironsource/N0;->a:Lcom/ironsource/Df;
+
+    return-object v0
+.end method
