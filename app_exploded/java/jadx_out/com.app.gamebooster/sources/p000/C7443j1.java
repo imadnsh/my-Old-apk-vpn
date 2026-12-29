@@ -1,0 +1,58 @@
+package p000;
+
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
+
+/* renamed from: j1 */
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes2.dex */
+public final class C7443j1 extends C6732i1 implements ListIterator {
+
+    /* renamed from: d */
+    public final /* synthetic */ AbstractC7581l1 f49707d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public C7443j1(AbstractC7581l1 abstractC7581l1, int i) {
+        super(abstractC7581l1, 0);
+        this.f49707d = abstractC7581l1;
+        C6667h1 c6667h1 = AbstractC7581l1.Companion;
+        int size = abstractC7581l1.size();
+        c6667h1.getClass();
+        C6667h1.m29975c(i, size);
+        this.f46767b = i;
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.f46767b > 0;
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.f46767b;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            throw new NoSuchElementException();
+        }
+        int i = this.f46767b - 1;
+        this.f46767b = i;
+        return this.f49707d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.f46767b - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+}
