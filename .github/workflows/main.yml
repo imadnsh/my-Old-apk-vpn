@@ -1,111 +1,204 @@
-name: Fetch & Extract XAPK/APK to Repo
+name: Fetch & Unpack Everything (ExitLag)
 
 on:
   workflow_dispatch:
     inputs:
-      url:
-        description: "Direct XAPK/APK download URL"
+      package_name:
+        description: "Android package name"
         required: true
-        default: "https://d.apkpure.com/b/XAPK/com.exitlag.gamebooster?version=latest"
-      dest:
-        description: "Destination folder inside the repo"
+        default: "com.exitlag.gamebooster"
+      format:
+        description: "Preferred format (APK or XAPK)"
         required: true
-        default: "extracted_xapk"
+        default: "APK"
       branch:
-        description: "Target branch"
+        description: "Target branch for summary/report"
         required: true
         default: "main"
-      max_file_mb:
-        description: "Skip files larger than this (MB) to stay under GitHub limits"
+      release_tag:
+        description: "Release tag to store raw + unpacked bundles"
+        required: false
+        default: "exitlag-unpacked"
+      jadx_version:
+        description: "JADX release version to install (e.g. 1.5.1)"
         required: true
-        default: "90"
+        default: "1.5.1"
 
 permissions:
   contents: write
 
 jobs:
-  fetch-and-extract:
+  unpack-all:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout target branch
+      - name: Checkout branch
         uses: actions/checkout@v4
         with:
           ref: ${{ inputs.branch }}
 
-      - name: Download & verify archive
+      - name: Setup Java 17 & unzip
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Download APK (with XAPK fallback)
         shell: bash
         env:
-          DOWNLOAD_URL: ${{ inputs.url }}
+          PKG: ${{ inputs.package_name }}
+          FMT: ${{ inputs.format }}
         run: |
           set -euo pipefail
-          curl -fL --max-time 300 \
-            -A "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Mobile Safari/537.36" \
-            -e "https://apkpure.com/" \
-            -o archive.bin \
-            "$DOWNLOAD_URL"
+          UA="Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Mobile Safari/537.36"
 
-          file archive.bin
-          MAGIC=$(head -c 2 archive.bin || true)
-          if [ "$MAGIC" != "PK" ]; then
-            echo "ERROR: Downloaded file is not a valid ZIP/XAPK/APK (likely HTML/challenge)."
-            head -c 400 archive.bin; echo ""
-            exit 1
+          try_dl() {
+            local type="$1"
+            local out="$2"
+            local url="https://d.apkpure.com/b/${type}/${PKG}?version=latest"
+            echo "Trying: $url"
+            curl -fSL --retry 2 --retry-delay 2 --max-time 240 -A "$UA" -o "$out" "$url" || return 1
+            file "$out" || true
+            if [ "$(head -c 2 "$out" || true)" = "PK" ]; then
+              echo "VALID_TYPE=$type" > dl.meta
+              echo "RAW_FILE=$out" >> dl.meta
+              return 0
+            fi
+            return 1
+          }
+
+          if [ "$FMT" = "XAPK" ]; then
+            try_dl "XAPK" "exitlag.xapk" || try_dl "APK" "exitlag.apk"
+          else
+            try_dl "APK" "exitlag.apk" || try_dl "XAPK" "exitlag.xapk"
           fi
 
-      - name: Extract & filter large files
-        shell: bash
-        env:
-          DEST_DIR: ${{ inputs.dest }}
-          MAX_MB: ${{ inputs.max_file_mb }}
-        run: |
-          set -euo pipefail
-          mkdir -p "$DEST_DIR"
-          unzip -q -o archive.bin -d "$DEST_DIR"
-
-          # إزالة الملفات التي تتجاوز الحد المسموح (مثلاً ملفات OBB الضخمة)
-          find "$DEST_DIR" -type f -size "+${MAX_MB}M" -print -delete
-
-          # عدم تتبع الملفات المؤقتة
-          rm -f archive.bin
-
-      - name: Set up Android SDK for package verification
-        uses: android-actions/setup-android@v3
-      - name: Install Android build tools
-        run: sdkmanager "build-tools;35.0.0"
-      - name: Verify downloaded APK package identity
-        shell: bash
-        env:
-          DEST_DIR: ${{ inputs.dest }}
-        run: |
-          set -euo pipefail
-          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
-          EXPECTED="com.exitlag.gamebooster"
-          found=false
-          while IFS= read -r -d '' apk; do
-            package_name="$($AAPT dump badging "$apk" 2>/dev/null | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p" | head -n 1 || true)"
-            echo "APK: $apk | package: ${package_name:-unreadable}"
-            if [ "$package_name" = "$EXPECTED" ]; then found=true; fi
-          done < <(find "$DEST_DIR" -type f -name '*.apk' -print0)
-          if [ "$found" != true ]; then
-            echo "ERROR: Archive did not contain an APK with package $EXPECTED."
+          if [ ! -f dl.meta ]; then
+            echo "ERROR: Downloaded file is not a valid ZIP/APK/XAPK."
             exit 1
           fi
-          echo "Verified ExitLag package: $EXPECTED"
-      - name: Commit & push extracted files
+          cat dl.meta
+
+      - name: Install apktool & JADX
         shell: bash
         env:
-          DEST_DIR: ${{ inputs.dest }}
-          DOWNLOAD_URL: ${{ inputs.url }}
+          JADX_VER: ${{ inputs.jadx_version }}
         run: |
           set -euo pipefail
+          mkdir -p tools/apktool tools/jadx
+
+          # apktool (wrapper + jar)
+          curl -fSL "https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/linux/apktool" -o tools/apktool/apktool
+          chmod +x tools/apktool/apktool
+          APKTOOL_JAR_URL=$(curl -sL "https://api.github.com/repos/iBotPeaches/Apktool/releases/latest" \
+            | grep -Eo 'https://[^"]+apktool_[^"]+\.jar' | head -n 1)
+          curl -fSL "$APKTOOL_JAR_URL" -o tools/apktool/apktool.jar
+
+          # JADX
+          curl -fSL "https://github.com/skylot/jadx/releases/download/v${JADX_VER}/jadx-${JADX_VER}.zip" -o jadx.zip
+          unzip -q -o jadx.zip -d tools/jadx
+          chmod +x tools/jadx/bin/jadx tools/jadx/bin/jadx-gui || true
+
+      - name: Unpack raw, splits, smali, and Java (classes*.dex)
+        shell: bash
+        env:
+          JADX_VER: ${{ inputs.jadx_version }}
+        run: |
+          set -euo pipefail
+          source dl.meta
+          rm -rf work
+          mkdir -p work/raw_unzip work/splits work/apktool_out work/jadx_out work/reports
+
+          unzip -q -o "$RAW_FILE" -d work/raw_unzip
+          unzip -l "$RAW_FILE" > work/reports/raw_zip_list.txt
+          sha256sum "$RAW_FILE" > work/reports/raw_sha256.txt
+
+          # جمع كل ملفات APK المراد فكها (الملف الرئيسي + أي split داخلي)
+          APK_TARGETS=()
+          if [[ "$RAW_FILE" == *.apk ]]; then
+            APK_TARGETS+=("$RAW_FILE")
+          fi
+          while IFS= read -r -d '' subapk; do
+            APK_TARGETS+=("$subapk")
+          done < <(find work/raw_unzip -type f -name "*.apk" -print0)
+
+          export PATH="$PWD/tools/apktool:$PWD/tools/jadx/bin:$PATH"
+
+          for apk in "${APK_TARGETS[@]}"; do
+            base=$(basename "$apk" .apk)
+            echo "=== Unpacking APK: $apk ==="
+
+            unzip -q -o "$apk" -d "work/splits/$base"
+            apktool d -f "$apk" -o "work/apktool_out/$base" || true
+
+            # فك classes*.dex إلى Java عبر JADX
+            shopt -s nullglob
+            dex_files=("work/splits/$base"/classes*.dex)
+            if [ ${#dex_files[@]} -gt 0 ]; then
+              jadx -d "work/jadx_out/$base" --deobf --threads-count 4 "${dex_files[@]}" || true
+            fi
+          done
+
+          # فحص سريع للنصوص/الروابط في Java و smali و .so
+          {
+            echo "# Quick IOC / Endpoint Scan"
+            grep -RhoE 'https?://[A-Za-z0-9./?=&_%:-]+' work/jadx_out work/apktool_out 2>/dev/null | sort -u | head -n 500 || true
+          } > work/reports/urls_found.txt
+
+          # ضغط النواتج الكاملة للرفع
+          cp "$RAW_FILE" "work/reports/$RAW_FILE"
+          tar -czf work/exitlag_raw_and_splits.tar.gz -C work raw_unzip splits reports
+          tar -czf work/exitlag_apktool_smali_res.tar.gz -C work apktool_out
+          tar -czf work/exitlag_jadx_java.tar.gz -C work jadx_out
+
+      - name: Upload Actions Artifacts (backup)
+        uses: actions/upload-artifact@v4
+        with:
+          name: exitlag-full-unpacked
+          path: |
+            work/exitlag_raw_and_splits.tar.gz
+            work/exitlag_apktool_smali_res.tar.gz
+            work/exitlag_jadx_java.tar.gz
+            work/reports/urls_found.txt
+          retention-days: 7
+
+      - name: Publish archives to GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$REPO" \
+              --title "ExitLag Unpacked Bundles ($TAG)" \
+              --notes "Raw archive, splits, apktool smali/res, and JADX Java sources."
+          fi
+          gh release upload "$TAG" \
+            work/exitlag_raw_and_splits.tar.gz \
+            work/exitlag_apktool_smali_res.tar.gz \
+            work/exitlag_jadx_java.tar.gz \
+            work/reports/urls_found.txt \
+            work/reports/raw_sha256.txt \
+            --repo "$REPO" --clobber
+
+      - name: Commit scan report to repo branch
+        shell: bash
+        env:
+          BRANCH: ${{ inputs.branch }}
+          PKG: ${{ inputs.package_name }}
+        run: |
+          set -euo pipefail
+          mkdir -p analysis_reports
+          cp work/reports/urls_found.txt analysis_reports/exitlag_urls.txt
+          cp work/reports/raw_sha256.txt analysis_reports/exitlag_sha256.txt
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add -A "$DEST_DIR"
+          git add -A analysis_reports
           if git diff --cached --quiet; then
-            echo "No changes to commit."
+            echo "No report changes."
             exit 0
           fi
-
-          git commit -m "Extract archive from ${DOWNLOAD_URL}"
-          git push origin HEAD:${{ inputs.branch }}
+          git commit -m "Add unpack scan report for ${PKG}"
+          git push origin HEAD:${BRANCH}
