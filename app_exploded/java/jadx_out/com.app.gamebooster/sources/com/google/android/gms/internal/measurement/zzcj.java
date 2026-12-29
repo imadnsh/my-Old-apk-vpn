@@ -1,0 +1,11 @@
+package com.google.android.gms.internal.measurement;
+
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes3.dex */
+final class zzcj implements zzci {
+    private zzcj() {
+        throw null;
+    }
+
+    public /* synthetic */ zzcj(byte[] bArr) {
+    }
+}

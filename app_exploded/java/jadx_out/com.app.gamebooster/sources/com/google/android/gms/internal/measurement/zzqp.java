@@ -1,0 +1,51 @@
+package com.google.android.gms.internal.measurement;
+
+import p000.InterfaceC8824De0;
+
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes4.dex */
+final /* synthetic */ class zzqp implements InterfaceC8824De0 {
+    static final /* synthetic */ zzqp zza = new zzqp();
+
+    private /* synthetic */ zzqp() {
+    }
+
+    @Override // p000.InterfaceC8824De0
+    public final /* synthetic */ Object apply(Object obj) {
+        zzmg zzmgVar = (zzmg) obj;
+        zzqu zzh = zzqv.zzh();
+        if (zzmgVar == null) {
+            return (zzqv) zzh.zzbd();
+        }
+        for (zzmi zzmiVar : zzmgVar.zze()) {
+            zzqw zzh2 = zzqx.zzh();
+            zzh2.zza(zzmiVar.zza());
+            int zzq = zzmiVar.zzq();
+            int i = zzq - 1;
+            if (zzq == 0) {
+                throw null;
+            }
+            if (i == 0) {
+                zzh2.zzb(zzmiVar.zzb());
+            } else if (i == 1) {
+                zzh2.zzc(zzmiVar.zzc());
+            } else if (i == 2) {
+                zzh2.zzd(zzmiVar.zzd());
+            } else if (i == 3) {
+                zzh2.zze(zzmiVar.zze());
+            } else {
+                if (i != 4) {
+                    throw new IllegalStateException("No known flag type");
+                }
+                zzh2.zzf(zzmiVar.zzf());
+            }
+            zzh.zze((zzqx) zzh2.zzbd());
+        }
+        zzh.zzc(zzmgVar.zzd());
+        zzh.zza(zzmgVar.zza());
+        zzh.zzd(zzmgVar.zzf());
+        if (zzmgVar.zzb()) {
+            zzh.zzb(zzmgVar.zzc());
+        }
+        return (zzqv) zzh.zzbd();
+    }
+}

@@ -1,0 +1,28 @@
+package com.google.android.gms.measurement.internal;
+
+import com.google.android.gms.common.internal.Preconditions;
+import java.util.Objects;
+
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes3.dex */
+final class zzin implements Runnable {
+    final /* synthetic */ zzr zza;
+    final /* synthetic */ zzjd zzb;
+
+    public zzin(zzjd zzjdVar, zzr zzrVar) {
+        this.zza = zzrVar;
+        Objects.requireNonNull(zzjdVar);
+        this.zzb = zzjdVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        zzjd zzjdVar = this.zzb;
+        zzjdVar.zzL().zzaa();
+        zzpg zzL = zzjdVar.zzL();
+        zzL.zzaX().zzg();
+        zzL.zzu();
+        zzr zzrVar = this.zza;
+        Preconditions.checkNotEmpty(zzrVar.zza);
+        zzL.zzap(zzrVar);
+    }
+}
