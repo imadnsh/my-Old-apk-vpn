@@ -1,0 +1,55 @@
+.class public final Lcom/ironsource/adqualitysdk/sdk/i/ﾒ;
+.super Lcom/ironsource/adqualitysdk/sdk/i/ι;
+.source "SourceFile"
+
+
+# instance fields
+.field public final synthetic ﾇ:Lcom/ironsource/adqualitysdk/sdk/i/ﻛ;
+
+
+# direct methods
+.method public constructor <init>(Lcom/ironsource/adqualitysdk/sdk/i/ﻛ;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/ironsource/adqualitysdk/sdk/i/ﾒ;->ﾇ:Lcom/ironsource/adqualitysdk/sdk/i/ﻛ;
+
+    invoke-direct {p0}, Lcom/ironsource/adqualitysdk/sdk/i/ι;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final ﾒ()V
+    .locals 3
+
+    iget-object v0, p0, Lcom/ironsource/adqualitysdk/sdk/i/ﾒ;->ﾇ:Lcom/ironsource/adqualitysdk/sdk/i/ﻛ;
+
+    iget-object v0, v0, Lcom/ironsource/adqualitysdk/sdk/i/ﻛ;->ﾇ:Lcom/ironsource/adqualitysdk/sdk/i/ףּ;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Lcom/ironsource/adqualitysdk/sdk/i/ﮞ;->ﾇ()Lcom/ironsource/adqualitysdk/sdk/i/ﮞ;
+
+    move-result-object v1
+
+    monitor-enter v1
+
+    :try_start_0
+    iget-object v2, v1, Lcom/ironsource/adqualitysdk/sdk/i/ﮞ;->ﾇ:Ljava/util/HashSet;
+
+    invoke-virtual {v2, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit v1
+
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    monitor-exit v1
+
+    throw v0
+.end method
