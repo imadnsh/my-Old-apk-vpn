@@ -1,0 +1,3 @@
+.class public interface abstract Lx81;
+.super Ljava/lang/Object;
+.source "SourceFile"
