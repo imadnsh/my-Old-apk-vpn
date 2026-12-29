@@ -1,0 +1,112 @@
+package p000;
+
+import androidx.media3.common.util.Assertions;
+
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes4.dex */
+public final class WO1 {
+
+    /* renamed from: c */
+    public static final WO1 f16931c;
+
+    /* renamed from: a */
+    public final long f16932a;
+
+    /* renamed from: b */
+    public final long f16933b;
+
+    static {
+        WO1 wo1 = new WO1(0L, 0L);
+        new WO1(Long.MAX_VALUE, Long.MAX_VALUE);
+        new WO1(Long.MAX_VALUE, 0L);
+        new WO1(0L, Long.MAX_VALUE);
+        f16931c = wo1;
+    }
+
+    public WO1(long j, long j2) {
+        Assertions.checkArgument(j >= 0);
+        Assertions.checkArgument(j2 >= 0);
+        this.f16932a = j;
+        this.f16933b = j2;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0051 A[RETURN] */
+    /* renamed from: a */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    public final long m7933a(long r9, long r11, long r13) {
+        /*
+            r8 = this;
+            long r2 = r8.f16932a
+            r0 = 0
+            int r4 = (r2 > r0 ? 1 : (r2 == r0 ? 0 : -1))
+            if (r4 != 0) goto Lf
+            long r4 = r8.f16933b
+            int r0 = (r4 > r0 ? 1 : (r4 == r0 ? 0 : -1))
+            if (r0 != 0) goto Lf
+            return r9
+        Lf:
+            r4 = -9223372036854775808
+            r0 = r9
+            long r9 = androidx.media3.common.util.Util.subtractWithOverflowDefault(r0, r2, r4)
+            long r2 = r8.f16933b
+            r4 = 9223372036854775807(0x7fffffffffffffff, double:NaN)
+            long r2 = androidx.media3.common.util.Util.addWithOverflowDefault(r0, r2, r4)
+            int r4 = (r9 > r11 ? 1 : (r9 == r11 ? 0 : -1))
+            r5 = 0
+            r6 = 1
+            if (r4 > 0) goto L2d
+            int r4 = (r11 > r2 ? 1 : (r11 == r2 ? 0 : -1))
+            if (r4 > 0) goto L2d
+            r4 = r6
+            goto L2e
+        L2d:
+            r4 = r5
+        L2e:
+            int r7 = (r9 > r13 ? 1 : (r9 == r13 ? 0 : -1))
+            if (r7 > 0) goto L37
+            int r2 = (r13 > r2 ? 1 : (r13 == r2 ? 0 : -1))
+            if (r2 > 0) goto L37
+            r5 = r6
+        L37:
+            if (r4 == 0) goto L4c
+            if (r5 == 0) goto L4c
+            long r9 = r11 - r0
+            long r9 = java.lang.Math.abs(r9)
+            long r0 = r13 - r0
+            long r0 = java.lang.Math.abs(r0)
+            int r9 = (r9 > r0 ? 1 : (r9 == r0 ? 0 : -1))
+            if (r9 > 0) goto L51
+            goto L4e
+        L4c:
+            if (r4 == 0) goto L4f
+        L4e:
+            return r11
+        L4f:
+            if (r5 == 0) goto L52
+        L51:
+            return r13
+        L52:
+            return r9
+        */
+        throw new UnsupportedOperationException("Method not decompiled: p000.WO1.m7933a(long, long, long):long");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && WO1.class == obj.getClass()) {
+            WO1 wo1 = (WO1) obj;
+            if (this.f16932a == wo1.f16932a && this.f16933b == wo1.f16933b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.f16932a) * 31) + ((int) this.f16933b);
+    }
+}
