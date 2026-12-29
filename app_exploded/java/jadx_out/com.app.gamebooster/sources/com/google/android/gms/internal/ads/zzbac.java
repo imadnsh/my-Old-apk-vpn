@@ -1,0 +1,33 @@
+package com.google.android.gms.internal.ads;
+
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes5.dex */
+public final class zzbac extends zzihc implements zziij {
+    private static final zzbac zzc;
+    private int zza;
+    private String zzb = "";
+
+    static {
+        zzbac zzbacVar = new zzbac();
+        zzc = zzbacVar;
+        zzihc.zzbv(zzbac.class, zzbacVar);
+    }
+
+    private zzbac() {
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzihc
+    public final Object zzde(zzihb zzihbVar, Object obj, Object obj2) {
+        int ordinal = zzihbVar.ordinal();
+        if (ordinal == 2) {
+            return zzihc.zzbx(zzc, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zza", "zzb"});
+        }
+        if (ordinal == 3) {
+            return new zzbac();
+        }
+        byte[] bArr = null;
+        if (ordinal != 4) {
+            return null;
+        }
+        return new zzbab(bArr);
+    }
+}

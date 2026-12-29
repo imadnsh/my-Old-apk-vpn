@@ -1,0 +1,40 @@
+package com.google.android.gms.internal.ads;
+
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes2.dex */
+final class zzanl implements zzanr {
+    private final zzahb zza;
+    private final zzaha zzb;
+    private long zzc = -1;
+    private long zzd = -1;
+
+    public zzanl(zzahb zzahbVar, zzaha zzahaVar) {
+        this.zza = zzahbVar;
+        this.zzb = zzahaVar;
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzanr
+    public final long zza(zzagp zzagpVar) {
+        long j = this.zzd;
+        if (j < 0) {
+            return -1L;
+        }
+        this.zzd = -1L;
+        return -(j + 2);
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzanr
+    public final void zzb(long j) {
+        long[] jArr = this.zzb.zza;
+        this.zzd = jArr[zzfq.zzo(jArr, j, true, true)];
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzanr
+    public final zzahr zzc() {
+        zzgvz.zzh(this.zzc != -1);
+        return new zzagz(this.zza, this.zzc);
+    }
+
+    public final void zzd(long j) {
+        this.zzc = j;
+    }
+}
