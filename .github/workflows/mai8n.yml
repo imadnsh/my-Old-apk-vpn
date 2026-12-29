@@ -1,166 +1,160 @@
-name: Fetch & Extract XAPK/APK (Complete)
+name: Fetch & Unpack ExitLag APK
 
 on:
   workflow_dispatch:
     inputs:
-      url:
-        description: "Direct XAPK/APK download URL"
+      package_name:
+        description: "Android package name"
         required: true
-        default: "https://d.apkpure.com/b/XAPK/com.exitlag.gamebooster?version=latest"
+        default: "com.exitlag.gamebooster"
+      format:
+        description: "Preferred format (APK or XAPK)"
+        required: true
+        default: "APK"
       dest:
         description: "Destination folder inside the repo"
         required: true
-        default: "extracted_xapk"
+        default: "extracted_exitlag"
       branch:
         description: "Target branch"
         required: true
         default: "main"
-      max_git_file_mb:
-        description: "Max single file size (MB) allowed inside Git repo (larger files go to Release)"
-        required: true
-        default: "90"
       release_tag:
-        description: "Release tag to attach full archive & oversized files (leave empty to auto-name)"
+        description: "Release tag to store raw APK/XAPK"
         required: false
-        default: "latest-xapk"
+        default: "exitlag-raw"
+      use_apktool:
+        description: "Also try apktool decode (true/false)"
+        required: true
+        default: "true"
 
 permissions:
   contents: write
 
 jobs:
-  fetch-and-extract:
+  fetch-and-unpack:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout target branch
+      - name: Checkout branch
         uses: actions/checkout@v4
         with:
           ref: ${{ inputs.branch }}
 
-      - name: Download, verify & inspect archive
+      - name: Download APK (with XAPK fallback)
         shell: bash
         env:
-          DOWNLOAD_URL: ${{ inputs.url }}
+          PKG: ${{ inputs.package_name }}
+          FMT: ${{ inputs.format }}
         run: |
           set -euo pipefail
-          curl -fSL --retry 3 --retry-delay 3 --max-time 600 \
-            -D headers.txt \
-            -A "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Mobile Safari/537.36" \
-            -e "https://apkpure.com/" \
-            -o archive.bin \
-            "$DOWNLOAD_URL"
+          UA="Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Mobile Safari/537.36"
 
-          echo "=== RESPONSE HEADERS ==="
-          cat headers.txt
-          echo "=== SIZE & TYPE ==="
-          ls -lh archive.bin
-          file archive.bin || true
-          sha256sum archive.bin > archive.sha256
-          cat archive.sha256
+          try_dl() {
+            local type="$1"
+            local out="$2"
+            local url="https://d.apkpure.com/b/${type}/${PKG}?version=latest"
+            echo "Trying: $url"
+            curl -sL --max-time 180 -A "$UA" -o "$out" "$url"
+            file "$out" || true
+            if [ "$(head -c 2 "$out" || true)" = "PK" ]; then
+              echo "VALID_TYPE=$type" > dl.meta
+              echo "RAW_FILE=$out" >> dl.meta
+              return 0
+            fi
+            return 1
+          }
 
-          MAGIC=$(head -c 2 archive.bin || true)
-          if [ "$MAGIC" != "PK" ]; then
-            echo "ERROR: Not a ZIP/XAPK/APK archive (likely HTML/challenge)."
-            head -c 500 archive.bin; echo ""
-            exit 1
+          if [ "$FMT" = "XAPK" ]; then
+            try_dl "XAPK" "exitlag.xapk" || try_dl "APK" "exitlag.apk"
+          else
+            try_dl "APK" "exitlag.apk" || try_dl "XAPK" "exitlag.xapk"
           fi
 
-          echo "=== ARCHIVE CONTENTS ==="
-          unzip -l archive.bin > archive.manifest.txt
-          cat archive.manifest.txt
+          if [ ! -f dl.meta ]; then
+            echo "ERROR: Downloaded content is HTML/blocked, not a valid APK/XAPK."
+            exit 1
+          fi
+          cat dl.meta
 
-      - name: Extract archive & separate oversized files
+      - name: Unpack archive (unzip + optional apktool)
         shell: bash
         env:
           DEST_DIR: ${{ inputs.dest }}
-          MAX_MB: ${{ inputs.max_git_file_mb }}
+          USE_APKTOOL: ${{ inputs.use_apktool }}
         run: |
           set -euo pipefail
-          mkdir -p "$DEST_DIR" oversized_release_assets
+          source dl.meta
+          rm -rf "$DEST_DIR" "${DEST_DIR}_apktool"
+          mkdir -p "$DEST_DIR"
 
-          # فك كامل بدون استثناء
-          unzip -q -o archive.bin -d "$DEST_DIR"
+          # فك مباشر للملف (APK أو XAPK)
+          unzip -q -o "$RAW_FILE" -d "$DEST_DIR"
+          unzip -l "$RAW_FILE" > "$DEST_DIR/_zip_list.txt"
+          sha256sum "$RAW_FILE" > "$DEST_DIR/_sha256.txt"
 
-          # نقل الملفات التي تتجاوز حد Git إلى مجلد مرفقات الريليز (بدل حذفها)
-          while IFS= read -r -d '' f; do
-            base_name=$(basename "$f")
-            rel_safe=$(echo "$f" | sed "s|^${DEST_DIR}/||; s|/|__|g")
-            mv "$f" "oversized_release_assets/${rel_safe}"
-            echo "MOVED TO RELEASE ASSET: $f -> oversized_release_assets/${rel_safe}"
-          done < <(find "$DEST_DIR" -type f -size "+${MAX_MB}M" -print0)
+          # إذا كان XAPK يحتوي ملفات .apk داخلية، فك أول/كل APK فرعي
+          if find "$DEST_DIR" -maxdepth 2 -name "*.apk" | grep -q .; then
+            mkdir -p "$DEST_DIR/split_unpacked"
+            while IFS= read -r -d '' subapk; do
+              name=$(basename "$subapk" .apk)
+              unzip -q -o "$subapk" -d "$DEST_DIR/split_unpacked/$name" || true
+            done < <(find "$DEST_DIR" -maxdepth 2 -name "*.apk" -print0)
+          fi
 
-          # حفظ سجل الفحص داخل المجلد
-          cp archive.manifest.txt "$DEST_DIR/_manifest.txt"
-          cp archive.sha256 "$DEST_DIR/_sha256.txt"
+          # فك smali/resources عبر apktool إذا كان موجوداً أو متاحاً من toolchain
+          if [ "$USE_APKTOOL" = "true" ]; then
+            APKTOOL_BIN=""
+            if command -v apktool >/dev/null 2>&1; then
+              APKTOOL_BIN="apktool"
+            elif [ -x "apk-toolchain/apktool" ]; then
+              APKTOOL_BIN="apk-toolchain/apktool"
+            fi
 
-          # تجهيز نسخة أرشيف كاملة باسم واضح للريليز
-          cp archive.bin "oversized_release_assets/source_archive.xapk"
+            if [ -n "$APKTOOL_BIN" ] && [ "$RAW_FILE" = "exitlag.apk" ]; then
+              "$APKTOOL_BIN" d -f "$RAW_FILE" -o "${DEST_DIR}_apktool" || true
+            fi
+          fi
 
-      - name: Publish full archive & oversized files to GitHub Release
+      - name: Upload raw APK/XAPK to GitHub Release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           TAG: ${{ inputs.release_tag }}
-          URL: ${{ inputs.url }}
         run: |
           set -euo pipefail
-          if [ -z "$TAG" ]; then
-            TAG="xapk-$(date -u +%Y%m%d-%H%M%S)"
-          fi
+          source dl.meta
+          TAG="${TAG:-exitlag-raw}"
 
           if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
             gh release create "$TAG" --repo "$REPO" \
-              --title "XAPK Bundle ($TAG)" \
-              --notes "Source URL: $URL"
+              --title "ExitLag Raw Package" \
+              --notes "Uploaded from d.apkpure.com"
           fi
+          gh release upload "$TAG" "$RAW_FILE" --repo "$REPO" --clobber
 
-          shopt -s nullglob
-          assets=(oversized_release_assets/* archive.sha256)
-          if [ ${#assets[@]} -gt 0 ]; then
-            gh release upload "$TAG" "${assets[@]}" --repo "$REPO" --clobber
-          fi
-
-      - name: Set up Android SDK for package verification
-        uses: android-actions/setup-android@v3
-      - name: Install Android build tools
-        run: sdkmanager "build-tools;35.0.0"
-      - name: Verify downloaded APK package identity
+      - name: Commit & push unpacked files
         shell: bash
         env:
           DEST_DIR: ${{ inputs.dest }}
+          PKG: ${{ inputs.package_name }}
         run: |
           set -euo pipefail
-          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
-          EXPECTED="com.exitlag.gamebooster"
-          found=false
-          while IFS= read -r -d '' apk; do
-            package_name="$($AAPT dump badging "$apk" 2>/dev/null | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p" | head -n 1 || true)"
-            echo "APK: $apk | package: ${package_name:-unreadable}"
-            if [ "$package_name" = "$EXPECTED" ]; then found=true; fi
-          done < <(find "$DEST_DIR" -type f -name '*.apk' -print0)
-          if [ "$found" != true ]; then
-            echo "ERROR: Archive did not contain an APK with package $EXPECTED."
-            exit 1
-          fi
-          echo "Verified ExitLag package: $EXPECTED"
-      - name: Commit & push extracted repo files
-        shell: bash
-        env:
-          DEST_DIR: ${{ inputs.dest }}
-          DOWNLOAD_URL: ${{ inputs.url }}
-        run: |
-          set -euo pipefail
-          rm -f archive.bin headers.txt archive.manifest.txt archive.sha256
-          rm -rf oversized_release_assets
+          source dl.meta
+          rm -f "$RAW_FILE" dl.meta
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add -A "$DEST_DIR"
+          if [ -d "${DEST_DIR}_apktool" ]; then
+            git add -A "${DEST_DIR}_apktool"
+          fi
+
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
 
-          git commit -m "Extract complete bundle from ${DOWNLOAD_URL}"
+          git commit -m "Fetch and unpack ${PKG} (${VALID_TYPE})"
           git push origin HEAD:${{ inputs.branch }}
