@@ -1,0 +1,40 @@
+package okhttp3.internal.connection;
+
+import com.vungle.ads.internal.protos.Sdk;
+import java.security.cert.Certificate;
+import java.security.cert.X509Certificate;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import kotlin.Metadata;
+import okhttp3.Handshake;
+import p000.AbstractC10379bz0;
+import p000.AbstractC8272uz;
+import p000.EI0;
+import p000.InterfaceC13254te0;
+
+@Metadata(m32049d1 = {"\u0000\f\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001H\n¢\u0006\u0002\b\u0003"}, m32050d2 = {"<anonymous>", "", "Ljava/security/cert/X509Certificate;", "invoke"}, m32051k = 3, m32052mv = {1, 6, 0}, m32054xi = Sdk.SDKMetric.SDKMetricType.AD_SHOW_TO_VALIDATION_DURATION_MS_VALUE)
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes2.dex */
+public final class RealConnection$connectTls$2 extends EI0 implements InterfaceC13254te0 {
+    final /* synthetic */ RealConnection this$0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public RealConnection$connectTls$2(RealConnection realConnection) {
+        super(0);
+        this.this$0 = realConnection;
+    }
+
+    @Override // p000.InterfaceC13254te0
+    public final List<X509Certificate> invoke() {
+        Handshake handshake;
+        handshake = this.this$0.handshake;
+        AbstractC10379bz0.m10862n(handshake);
+        List<Certificate> peerCertificates = handshake.peerCertificates();
+        ArrayList arrayList = new ArrayList(AbstractC8272uz.m35021t0(peerCertificates, 10));
+        Iterator<T> it = peerCertificates.iterator();
+        while (it.hasNext()) {
+            arrayList.add((X509Certificate) ((Certificate) it.next()));
+        }
+        return arrayList;
+    }
+}
