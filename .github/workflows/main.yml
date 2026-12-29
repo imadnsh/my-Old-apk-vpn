@@ -6,7 +6,7 @@ on:
       url:
         description: "Direct XAPK/APK download URL"
         required: true
-        default: "https://d.cdnpure.com/b/XAPK/com.exitlag.gamebooster?version=latest&fd=1"
+        default: "https://d.apkpure.com/b/XAPK/com.exitlag.gamebooster?version=latest"
       dest:
         description: "Destination folder inside the repo"
         required: true
@@ -68,6 +68,29 @@ jobs:
           # عدم تتبع الملفات المؤقتة
           rm -f archive.bin
 
+      - name: Set up Android SDK for package verification
+        uses: android-actions/setup-android@v3
+      - name: Install Android build tools
+        run: sdkmanager "build-tools;35.0.0"
+      - name: Verify downloaded APK package identity
+        shell: bash
+        env:
+          DEST_DIR: ${{ inputs.dest }}
+        run: |
+          set -euo pipefail
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          EXPECTED="com.exitlag.gamebooster"
+          found=false
+          while IFS= read -r -d '' apk; do
+            package_name="$($AAPT dump badging "$apk" 2>/dev/null | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p" | head -n 1 || true)"
+            echo "APK: $apk | package: ${package_name:-unreadable}"
+            if [ "$package_name" = "$EXPECTED" ]; then found=true; fi
+          done < <(find "$DEST_DIR" -type f -name '*.apk' -print0)
+          if [ "$found" != true ]; then
+            echo "ERROR: Archive did not contain an APK with package $EXPECTED."
+            exit 1
+          fi
+          echo "Verified ExitLag package: $EXPECTED"
       - name: Commit & push extracted files
         shell: bash
         env:
