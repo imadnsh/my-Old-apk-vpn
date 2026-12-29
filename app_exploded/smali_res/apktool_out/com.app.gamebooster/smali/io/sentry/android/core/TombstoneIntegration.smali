@@ -1,0 +1,190 @@
+.class public Lio/sentry/android/core/TombstoneIntegration;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lio/sentry/x0;
+.implements Ljava/io/Closeable;
+
+
+# instance fields
+.field public final a:Landroid/content/Context;
+
+.field public final b:Lio/sentry/transport/d;
+
+.field public c:Lio/sentry/android/core/SentryAndroidOptions;
+
+
+# direct methods
+.method public constructor <init>(Landroid/content/Context;)V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    move-object p1, v0
+
+    :cond_0
+    iput-object p1, p0, Lio/sentry/android/core/TombstoneIntegration;->a:Landroid/content/Context;
+
+    sget-object p1, Lio/sentry/transport/d;->a:Lio/sentry/transport/d;
+
+    iput-object p1, p0, Lio/sentry/android/core/TombstoneIntegration;->b:Lio/sentry/transport/d;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final G(Lio/sentry/android/core/SentryAndroidOptions;)V
+    .locals 7
+
+    iput-object p1, p0, Lio/sentry/android/core/TombstoneIntegration;->c:Lio/sentry/android/core/SentryAndroidOptions;
+
+    invoke-virtual {p1}, Lio/sentry/U2;->getLogger()Lio/sentry/ILogger;
+
+    move-result-object v0
+
+    sget-object v1, Lio/sentry/t2;->DEBUG:Lio/sentry/t2;
+
+    iget-object v2, p0, Lio/sentry/android/core/TombstoneIntegration;->c:Lio/sentry/android/core/SentryAndroidOptions;
+
+    invoke-virtual {v2}, Lio/sentry/android/core/SentryAndroidOptions;->isTombstoneEnabled()Z
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v2
+
+    filled-new-array {v2}, [Ljava/lang/Object;
+
+    move-result-object v2
+
+    const-string v3, "TombstoneIntegration enabled: %s"
+
+    invoke-interface {v0, v1, v3, v2}, Lio/sentry/ILogger;->i(Lio/sentry/t2;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    iget-object v0, p0, Lio/sentry/android/core/TombstoneIntegration;->c:Lio/sentry/android/core/SentryAndroidOptions;
+
+    invoke-virtual {v0}, Lio/sentry/android/core/SentryAndroidOptions;->isTombstoneEnabled()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, p0, Lio/sentry/android/core/TombstoneIntegration;->c:Lio/sentry/android/core/SentryAndroidOptions;
+
+    invoke-virtual {v0}, Lio/sentry/U2;->getCacheDirPath()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_0
+
+    iget-object p1, p0, Lio/sentry/android/core/TombstoneIntegration;->c:Lio/sentry/android/core/SentryAndroidOptions;
+
+    invoke-virtual {p1}, Lio/sentry/U2;->getLogger()Lio/sentry/ILogger;
+
+    move-result-object p1
+
+    sget-object v0, Lio/sentry/t2;->INFO:Lio/sentry/t2;
+
+    const-string v2, "Cache dir is not set, unable to process Tombstones"
+
+    new-array v1, v1, [Ljava/lang/Object;
+
+    invoke-interface {p1, v0, v2, v1}, Lio/sentry/ILogger;->i(Lio/sentry/t2;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    return-void
+
+    :cond_0
+    :try_start_0
+    invoke-virtual {p1}, Lio/sentry/U2;->getExecutorService()Lio/sentry/l0;
+
+    move-result-object v0
+
+    new-instance v2, Lio/sentry/android/core/O;
+
+    iget-object v3, p0, Lio/sentry/android/core/TombstoneIntegration;->a:Landroid/content/Context;
+
+    iget-object v4, p0, Lio/sentry/android/core/TombstoneIntegration;->c:Lio/sentry/android/core/SentryAndroidOptions;
+
+    iget-object v5, p0, Lio/sentry/android/core/TombstoneIntegration;->b:Lio/sentry/transport/d;
+
+    new-instance v6, Lio/sentry/android/core/N;
+
+    invoke-direct {v6, v3, v4}, Lio/sentry/android/core/N;-><init>(Landroid/content/Context;Lio/sentry/android/core/SentryAndroidOptions;)V
+
+    invoke-direct {v2, v3, v4, v5, v6}, Lio/sentry/android/core/O;-><init>(Landroid/content/Context;Lio/sentry/android/core/SentryAndroidOptions;Lio/sentry/transport/d;Lio/sentry/android/core/M;)V
+
+    invoke-interface {v0, v2}, Lio/sentry/l0;->submit(Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception v0
+
+    invoke-virtual {p1}, Lio/sentry/U2;->getLogger()Lio/sentry/ILogger;
+
+    move-result-object v2
+
+    sget-object v3, Lio/sentry/t2;->DEBUG:Lio/sentry/t2;
+
+    const-string v4, "Failed to start tombstone processor."
+
+    invoke-interface {v2, v3, v4, v0}, Lio/sentry/ILogger;->f(Lio/sentry/t2;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    :goto_0
+    invoke-virtual {p1}, Lio/sentry/U2;->getLogger()Lio/sentry/ILogger;
+
+    move-result-object p1
+
+    sget-object v0, Lio/sentry/t2;->DEBUG:Lio/sentry/t2;
+
+    const-string v2, "TombstoneIntegration installed."
+
+    new-array v1, v1, [Ljava/lang/Object;
+
+    invoke-interface {p1, v0, v2, v1}, Lio/sentry/ILogger;->i(Lio/sentry/t2;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    const-string p1, "Tombstone"
+
+    invoke-static {p1}, Lio/sentry/util/b;->a(Ljava/lang/String;)V
+
+    :cond_1
+    return-void
+.end method
+
+.method public final close()V
+    .locals 4
+
+    iget-object v0, p0, Lio/sentry/android/core/TombstoneIntegration;->c:Lio/sentry/android/core/SentryAndroidOptions;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Lio/sentry/U2;->getLogger()Lio/sentry/ILogger;
+
+    move-result-object v0
+
+    sget-object v1, Lio/sentry/t2;->DEBUG:Lio/sentry/t2;
+
+    const/4 v2, 0x0
+
+    new-array v2, v2, [Ljava/lang/Object;
+
+    const-string v3, "TombstoneIntegration removed."
+
+    invoke-interface {v0, v1, v3, v2}, Lio/sentry/ILogger;->i(Lio/sentry/t2;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    :cond_0
+    return-void
+.end method
