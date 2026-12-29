@@ -1,0 +1,49 @@
+package p000;
+
+/* renamed from: tT */
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes3.dex */
+public enum EnumC8173tT implements InterfaceC10050Zx0 {
+    DIAGNOSTIC_TAG_TYPE_UNSPECIFIED(0),
+    DIAGNOSTIC_TAG_TYPE_CUSTOM(1),
+    DIAGNOSTIC_TAG_TYPE_STATE(2),
+    DIAGNOSTIC_TAG_TYPE_COMPLETE_STATE(3),
+    DIAGNOSTIC_TAG_TYPE_CACHE(4),
+    DIAGNOSTIC_TAG_TYPE_RECOVER(5),
+    DIAGNOSTIC_TAG_TYPE_IS_RETRY(6),
+    DIAGNOSTIC_TAG_TYPE_SOURCE(7),
+    DIAGNOSTIC_TAG_TYPE_RESUMED(8),
+    DIAGNOSTIC_TAG_TYPE_OFFERWALL(9),
+    DIAGNOSTIC_TAG_TYPE_SIZE_KB(10),
+    DIAGNOSTIC_TAG_TYPE_HOST(11),
+    DIAGNOSTIC_TAG_TYPE_FAILED(12),
+    DIAGNOSTIC_TAG_TYPE_PROTOCOL(13),
+    DIAGNOSTIC_TAG_TYPE_REQUEST(14),
+    DIAGNOSTIC_TAG_TYPE_CONNECT_TIME(15),
+    DIAGNOSTIC_TAG_TYPE_SECURE_CONNECT_TIME(16),
+    DIAGNOSTIC_TAG_TYPE_REQUEST_TIME(17),
+    DIAGNOSTIC_TAG_TYPE_DOMAIN_LOOKUP_TIME(18),
+    DIAGNOSTIC_TAG_TYPE_RESPONSE_TIME(19),
+    DIAGNOSTIC_TAG_TYPE_TASK_TIME(20),
+    DIAGNOSTIC_TAG_TYPE_REQUEST_SIZE(21),
+    DIAGNOSTIC_TAG_TYPE_RESPONSE_SIZE(22),
+    DIAGNOSTIC_TAG_TYPE_MEDIATION_PROVIDER(23),
+    DIAGNOSTIC_TAG_TYPE_MEDIATION_VERSION(24),
+    DIAGNOSTIC_TAG_TYPE_MEDIATION_ADAPTER_VERSION(25),
+    UNRECOGNIZED(-1);
+
+
+    /* renamed from: a */
+    public final int f57738a;
+
+    EnumC8173tT(int i) {
+        this.f57738a = i;
+    }
+
+    @Override // p000.InterfaceC10050Zx0
+    public final int getNumber() {
+        if (this != UNRECOGNIZED) {
+            return this.f57738a;
+        }
+        throw new IllegalArgumentException("Can't get the number of an unknown enum value.");
+    }
+}
