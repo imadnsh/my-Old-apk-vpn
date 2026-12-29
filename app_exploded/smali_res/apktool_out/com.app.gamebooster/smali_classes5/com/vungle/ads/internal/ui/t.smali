@@ -1,0 +1,58 @@
+.class public final Lcom/vungle/ads/internal/ui/t;
+.super LEI0;
+.source "SourceFile"
+
+# interfaces
+.implements Lte0;
+
+
+# instance fields
+.field public final synthetic a:Landroid/webkit/WebView;
+
+
+# direct methods
+.method public constructor <init>(Landroid/webkit/WebView;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/vungle/ads/internal/ui/t;->a:Landroid/webkit/WebView;
+
+    const/4 p1, 0x0
+
+    invoke-direct {p0, p1}, LEI0;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invoke()Ljava/lang/Object;
+    .locals 2
+
+    const-string v0, "onRenderProcessGone url: "
+
+    invoke-static {v0}, Lcom/iab/omid/library/vungle/internal/l;->a(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/vungle/ads/internal/ui/t;->a:Landroid/webkit/WebView;
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v1}, Landroid/webkit/WebView;->getUrl()Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
