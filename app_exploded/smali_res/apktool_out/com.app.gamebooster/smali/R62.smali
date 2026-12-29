@@ -1,0 +1,61 @@
+.class public final LR62;
+.super Laz0;
+.source "SourceFile"
+
+
+# instance fields
+.field public final synthetic k:Landroid/content/Context;
+
+.field public final synthetic l:Landroid/text/TextPaint;
+
+.field public final synthetic m:Laz0;
+
+.field public final synthetic n:LS62;
+
+
+# direct methods
+.method public constructor <init>(LS62;Landroid/content/Context;Landroid/text/TextPaint;Laz0;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LR62;->n:LS62;
+
+    iput-object p2, p0, LR62;->k:Landroid/content/Context;
+
+    iput-object p3, p0, LR62;->l:Landroid/text/TextPaint;
+
+    iput-object p4, p0, LR62;->m:Laz0;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final y(I)V
+    .locals 1
+
+    iget-object v0, p0, LR62;->m:Laz0;
+
+    invoke-virtual {v0, p1}, Laz0;->y(I)V
+
+    return-void
+.end method
+
+.method public final z(Landroid/graphics/Typeface;Z)V
+    .locals 3
+
+    iget-object v0, p0, LR62;->k:Landroid/content/Context;
+
+    iget-object v1, p0, LR62;->l:Landroid/text/TextPaint;
+
+    iget-object v2, p0, LR62;->n:LS62;
+
+    invoke-virtual {v2, v0, v1, p1}, LS62;->f(Landroid/content/Context;Landroid/text/TextPaint;Landroid/graphics/Typeface;)V
+
+    iget-object v0, p0, LR62;->m:Laz0;
+
+    invoke-virtual {v0, p1, p2}, Laz0;->z(Landroid/graphics/Typeface;Z)V
+
+    return-void
+.end method
