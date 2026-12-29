@@ -1,0 +1,50 @@
+package com.google.android.gms.internal.ads;
+
+import java.util.Iterator;
+
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes2.dex */
+final class zzhaz extends zzgzl {
+    private final transient zzgze zza;
+    private final transient zzgzb zzb;
+
+    public zzhaz(zzgze zzgzeVar, zzgzb zzgzbVar) {
+        this.zza = zzgzeVar;
+        this.zzb = zzgzbVar;
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzgyx, java.util.AbstractCollection, java.util.Collection
+    public final boolean contains(Object obj) {
+        return this.zza.get(obj) != null;
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzgzl, com.google.android.gms.internal.ads.zzgyx, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    public final /* synthetic */ Iterator iterator() {
+        return this.zzb.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.zza.size();
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzgzl, com.google.android.gms.internal.ads.zzgyx
+    /* renamed from: zza */
+    public final zzhbp iterator() {
+        return this.zzb.listIterator(0);
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzgzl, com.google.android.gms.internal.ads.zzgyx
+    public final zzgzb zze() {
+        return this.zzb;
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzgyx
+    public final boolean zzf() {
+        return true;
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzgyx
+    public final int zzg(Object[] objArr, int i) {
+        return this.zzb.zzg(objArr, i);
+    }
+}
