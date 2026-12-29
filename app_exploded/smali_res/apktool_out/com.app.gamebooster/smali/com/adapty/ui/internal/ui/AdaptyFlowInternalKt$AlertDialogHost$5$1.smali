@@ -1,0 +1,137 @@
+.class final Lcom/adapty/ui/internal/ui/AdaptyFlowInternalKt$AlertDialogHost$5$1;
+.super LEI0;
+.source "SourceFile"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function2;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/adapty/ui/internal/ui/AdaptyFlowInternalKt;->AlertDialogHost(Lcom/adapty/ui/internal/store/AlertDialogState;Lkotlin/jvm/functions/Function1;LXB;I)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "LEI0;",
+        "Lkotlin/jvm/functions/Function2;"
+    }
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    k = 0x3
+    mv = {
+        0x1,
+        0x8,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# instance fields
+.field final synthetic $$dirty:I
+
+.field final synthetic $action:Lcom/adapty/ui/internal/store/Message$JSCallback$ShowAlertDialog$AlertAction;
+
+.field final synthetic $onResolved:Lkotlin/jvm/functions/Function1;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lkotlin/jvm/functions/Function1;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Lcom/adapty/ui/internal/store/Message$JSCallback$ShowAlertDialog$AlertAction;Lkotlin/jvm/functions/Function1;I)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/adapty/ui/internal/store/Message$JSCallback$ShowAlertDialog$AlertAction;",
+            "Lkotlin/jvm/functions/Function1;",
+            "I)V"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/adapty/ui/internal/ui/AdaptyFlowInternalKt$AlertDialogHost$5$1;->$action:Lcom/adapty/ui/internal/store/Message$JSCallback$ShowAlertDialog$AlertAction;
+
+    iput-object p2, p0, Lcom/adapty/ui/internal/ui/AdaptyFlowInternalKt$AlertDialogHost$5$1;->$onResolved:Lkotlin/jvm/functions/Function1;
+
+    iput p3, p0, Lcom/adapty/ui/internal/ui/AdaptyFlowInternalKt$AlertDialogHost$5$1;->$$dirty:I
+
+    const/4 p1, 0x2
+
+    invoke-direct {p0, p1}, LEI0;-><init>(I)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    .line 1
+    check-cast p1, LXB;
+
+    check-cast p2, Ljava/lang/Number;
+
+    invoke-virtual {p2}, Ljava/lang/Number;->intValue()I
+
+    move-result p2
+
+    invoke-virtual {p0, p1, p2}, Lcom/adapty/ui/internal/ui/AdaptyFlowInternalKt$AlertDialogHost$5$1;->invoke(LXB;I)V
+
+    sget-object p1, LTi2;->a:LTi2;
+
+    return-object p1
+.end method
+
+.method public final invoke(LXB;I)V
+    .locals 2
+
+    and-int/lit8 p2, p2, 0xb
+
+    const/4 v0, 0x2
+
+    if-ne p2, v0, :cond_1
+
+    .line 2
+    move-object p2, p1
+
+    check-cast p2, LfC;
+
+    invoke-virtual {p2}, LfC;->A()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {p2}, LfC;->R()V
+
+    return-void
+
+    :cond_1
+    :goto_0
+    iget-object p2, p0, Lcom/adapty/ui/internal/ui/AdaptyFlowInternalKt$AlertDialogHost$5$1;->$action:Lcom/adapty/ui/internal/store/Message$JSCallback$ShowAlertDialog$AlertAction;
+
+    iget-object v0, p0, Lcom/adapty/ui/internal/ui/AdaptyFlowInternalKt$AlertDialogHost$5$1;->$onResolved:Lkotlin/jvm/functions/Function1;
+
+    iget v1, p0, Lcom/adapty/ui/internal/ui/AdaptyFlowInternalKt$AlertDialogHost$5$1;->$$dirty:I
+
+    and-int/lit8 v1, v1, 0x70
+
+    invoke-static {p2, v0, p1, v1}, Lcom/adapty/ui/internal/ui/AdaptyFlowInternalKt;->access$AlertActionButton(Lcom/adapty/ui/internal/store/Message$JSCallback$ShowAlertDialog$AlertAction;Lkotlin/jvm/functions/Function1;LXB;I)V
+
+    return-void
+.end method

@@ -1,0 +1,148 @@
+.class public interface abstract Lcom/adapty/ui/internal/store/Message;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation runtime Lcom/adapty/internal/utils/InternalAdaptyApi;
+.end annotation
+
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/adapty/ui/internal/store/Message$ActionsRequested;,
+        Lcom/adapty/ui/internal/store/Message$ToggleChanged;,
+        Lcom/adapty/ui/internal/store/Message$ValueChanged;,
+        Lcom/adapty/ui/internal/store/Message$TimerCompleted;,
+        Lcom/adapty/ui/internal/store/Message$TimerCommandResolved;,
+        Lcom/adapty/ui/internal/store/Message$TimerCallbackExpired;,
+        Lcom/adapty/ui/internal/store/Message$DataUpdated;,
+        Lcom/adapty/ui/internal/store/Message$ProductsLoaded;,
+        Lcom/adapty/ui/internal/store/Message$ProductsLoadFailed;,
+        Lcom/adapty/ui/internal/store/Message$AssetLoaded;,
+        Lcom/adapty/ui/internal/store/Message$TextsUpdated;,
+        Lcom/adapty/ui/internal/store/Message$AssetsUpdated;,
+        Lcom/adapty/ui/internal/store/Message$JSCallback;,
+        Lcom/adapty/ui/internal/store/Message$ScrollCommandConsumed;,
+        Lcom/adapty/ui/internal/store/Message$FocusCommandConsumed;,
+        Lcom/adapty/ui/internal/store/Message$FlushPendingNavigation;,
+        Lcom/adapty/ui/internal/store/Message$FocusChanged;,
+        Lcom/adapty/ui/internal/store/Message$FocusLost;,
+        Lcom/adapty/ui/internal/store/Message$FocusLostConfirmed;,
+        Lcom/adapty/ui/internal/store/Message$PurchaseParamsReceived;,
+        Lcom/adapty/ui/internal/store/Message$PurchaseSucceeded;,
+        Lcom/adapty/ui/internal/store/Message$PurchaseFailed;,
+        Lcom/adapty/ui/internal/store/Message$RestoreSucceeded;,
+        Lcom/adapty/ui/internal/store/Message$RestoreFailed;,
+        Lcom/adapty/ui/internal/store/Message$ObserverPurchaseStarted;,
+        Lcom/adapty/ui/internal/store/Message$ObserverPurchaseFinished;,
+        Lcom/adapty/ui/internal/store/Message$ObserverRestoreStarted;,
+        Lcom/adapty/ui/internal/store/Message$ObserverRestoreFinished;,
+        Lcom/adapty/ui/internal/store/Message$NavigatorAppeared;,
+        Lcom/adapty/ui/internal/store/Message$NavigatorDismissed;,
+        Lcom/adapty/ui/internal/store/Message$FlowEntered;,
+        Lcom/adapty/ui/internal/store/Message$FlowExited;,
+        Lcom/adapty/ui/internal/store/Message$PreviewPurchaseCompleted;,
+        Lcom/adapty/ui/internal/store/Message$PreviewRestoreCompleted;,
+        Lcom/adapty/ui/internal/store/Message$AlertDialogResolved;,
+        Lcom/adapty/ui/internal/store/Message$JSAlertCallbackInvoked;,
+        Lcom/adapty/ui/internal/store/Message$JSPermissionCallbackInvoked;,
+        Lcom/adapty/ui/internal/store/Message$JSError;,
+        Lcom/adapty/ui/internal/store/Message$UIError;
+    }
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000\u00aa\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0008\'\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0008w\u0018\u00002\u00020\u0001:\'\u0002\u0003\u0004\u0005\u0006\u0007\u0008\t\n\u000b\u000c\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&\'(\u0082\u0001\')*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNO\u00a8\u0006P"
+    }
+    d2 = {
+        "Lcom/adapty/ui/internal/store/Message;",
+        "",
+        "ActionsRequested",
+        "AlertDialogResolved",
+        "AssetLoaded",
+        "AssetsUpdated",
+        "DataUpdated",
+        "FlowEntered",
+        "FlowExited",
+        "FlushPendingNavigation",
+        "FocusChanged",
+        "FocusCommandConsumed",
+        "FocusLost",
+        "FocusLostConfirmed",
+        "JSAlertCallbackInvoked",
+        "JSCallback",
+        "JSError",
+        "JSPermissionCallbackInvoked",
+        "NavigatorAppeared",
+        "NavigatorDismissed",
+        "ObserverPurchaseFinished",
+        "ObserverPurchaseStarted",
+        "ObserverRestoreFinished",
+        "ObserverRestoreStarted",
+        "PreviewPurchaseCompleted",
+        "PreviewRestoreCompleted",
+        "ProductsLoadFailed",
+        "ProductsLoaded",
+        "PurchaseFailed",
+        "PurchaseParamsReceived",
+        "PurchaseSucceeded",
+        "RestoreFailed",
+        "RestoreSucceeded",
+        "ScrollCommandConsumed",
+        "TextsUpdated",
+        "TimerCallbackExpired",
+        "TimerCommandResolved",
+        "TimerCompleted",
+        "ToggleChanged",
+        "UIError",
+        "ValueChanged",
+        "Lcom/adapty/ui/internal/store/Message$ActionsRequested;",
+        "Lcom/adapty/ui/internal/store/Message$AlertDialogResolved;",
+        "Lcom/adapty/ui/internal/store/Message$AssetLoaded;",
+        "Lcom/adapty/ui/internal/store/Message$AssetsUpdated;",
+        "Lcom/adapty/ui/internal/store/Message$DataUpdated;",
+        "Lcom/adapty/ui/internal/store/Message$FlowEntered;",
+        "Lcom/adapty/ui/internal/store/Message$FlowExited;",
+        "Lcom/adapty/ui/internal/store/Message$FlushPendingNavigation;",
+        "Lcom/adapty/ui/internal/store/Message$FocusChanged;",
+        "Lcom/adapty/ui/internal/store/Message$FocusCommandConsumed;",
+        "Lcom/adapty/ui/internal/store/Message$FocusLost;",
+        "Lcom/adapty/ui/internal/store/Message$FocusLostConfirmed;",
+        "Lcom/adapty/ui/internal/store/Message$JSAlertCallbackInvoked;",
+        "Lcom/adapty/ui/internal/store/Message$JSCallback;",
+        "Lcom/adapty/ui/internal/store/Message$JSError;",
+        "Lcom/adapty/ui/internal/store/Message$JSPermissionCallbackInvoked;",
+        "Lcom/adapty/ui/internal/store/Message$NavigatorAppeared;",
+        "Lcom/adapty/ui/internal/store/Message$NavigatorDismissed;",
+        "Lcom/adapty/ui/internal/store/Message$ObserverPurchaseFinished;",
+        "Lcom/adapty/ui/internal/store/Message$ObserverPurchaseStarted;",
+        "Lcom/adapty/ui/internal/store/Message$ObserverRestoreFinished;",
+        "Lcom/adapty/ui/internal/store/Message$ObserverRestoreStarted;",
+        "Lcom/adapty/ui/internal/store/Message$PreviewPurchaseCompleted;",
+        "Lcom/adapty/ui/internal/store/Message$PreviewRestoreCompleted;",
+        "Lcom/adapty/ui/internal/store/Message$ProductsLoadFailed;",
+        "Lcom/adapty/ui/internal/store/Message$ProductsLoaded;",
+        "Lcom/adapty/ui/internal/store/Message$PurchaseFailed;",
+        "Lcom/adapty/ui/internal/store/Message$PurchaseParamsReceived;",
+        "Lcom/adapty/ui/internal/store/Message$PurchaseSucceeded;",
+        "Lcom/adapty/ui/internal/store/Message$RestoreFailed;",
+        "Lcom/adapty/ui/internal/store/Message$RestoreSucceeded;",
+        "Lcom/adapty/ui/internal/store/Message$ScrollCommandConsumed;",
+        "Lcom/adapty/ui/internal/store/Message$TextsUpdated;",
+        "Lcom/adapty/ui/internal/store/Message$TimerCallbackExpired;",
+        "Lcom/adapty/ui/internal/store/Message$TimerCommandResolved;",
+        "Lcom/adapty/ui/internal/store/Message$TimerCompleted;",
+        "Lcom/adapty/ui/internal/store/Message$ToggleChanged;",
+        "Lcom/adapty/ui/internal/store/Message$UIError;",
+        "Lcom/adapty/ui/internal/store/Message$ValueChanged;",
+        "adapty-ui_release"
+    }
+    k = 0x1
+    mv = {
+        0x1,
+        0x8,
+        0x0
+    }
+    xi = 0x30
+.end annotation
