@@ -1,0 +1,122 @@
+package com.android.billingclient.api;
+
+import com.android.billingclient.api.BillingResult;
+import p000.AbstractC8323vk;
+
+/* loaded from: /home/runner/work/my-Old-apk-vpn/my-Old-apk-vpn/work/splits/com.app.gamebooster/classes3.dex */
+final class zzcj {
+    static final BillingResult zzA;
+    static final BillingResult zzB;
+    static final BillingResult zzC;
+    static final BillingResult zzD;
+    static final BillingResult zzE;
+    static final BillingResult zzF;
+    public static final /* synthetic */ int zzG = 0;
+    static final BillingResult zza;
+    static final BillingResult zzb;
+    static final BillingResult zzc;
+    static final BillingResult zzd;
+    static final BillingResult zze;
+    static final BillingResult zzf;
+    static final BillingResult zzg;
+    static final BillingResult zzh;
+    static final BillingResult zzi;
+    static final BillingResult zzj;
+    static final BillingResult zzk;
+    static final BillingResult zzl;
+    static final BillingResult zzm;
+    static final BillingResult zzn;
+    static final BillingResult zzo;
+    static final BillingResult zzp;
+    static final BillingResult zzq;
+    static final BillingResult zzr;
+    static final BillingResult zzs;
+    static final BillingResult zzt;
+    static final BillingResult zzu;
+    static final BillingResult zzv;
+    static final BillingResult zzw;
+    static final BillingResult zzx;
+    static final BillingResult zzy;
+    static final BillingResult zzz;
+
+    static {
+        BillingResult.Builder newBuilder = BillingResult.newBuilder();
+        newBuilder.setResponseCode(3);
+        newBuilder.setDebugMessage("Google Play In-app Billing API version is less than 3");
+        newBuilder.build();
+        BillingResult.Builder newBuilder2 = BillingResult.newBuilder();
+        newBuilder2.setResponseCode(3);
+        newBuilder2.setDebugMessage("Google Play In-app Billing API version is less than 9");
+        zza = newBuilder2.build();
+        zzb = AbstractC8323vk.m35194e(3, "Billing service unavailable on device.");
+        zzc = AbstractC8323vk.m35194e(2, "Billing service unavailable on device.");
+        zzd = AbstractC8323vk.m35194e(5, "Client is already in the process of connecting to billing service.");
+        BillingResult.Builder newBuilder3 = BillingResult.newBuilder();
+        newBuilder3.setResponseCode(5);
+        newBuilder3.setDebugMessage("The list of SKUs can't be empty.");
+        newBuilder3.build();
+        BillingResult.Builder newBuilder4 = BillingResult.newBuilder();
+        newBuilder4.setResponseCode(5);
+        newBuilder4.setDebugMessage("SKU type can't be empty.");
+        newBuilder4.build();
+        BillingResult.Builder newBuilder5 = BillingResult.newBuilder();
+        newBuilder5.setResponseCode(5);
+        newBuilder5.setDebugMessage("Product type can't be empty.");
+        zze = newBuilder5.build();
+        zzf = AbstractC8323vk.m35194e(-2, "Client does not support extra params.");
+        zzg = AbstractC8323vk.m35194e(5, "Invalid purchase token.");
+        zzh = AbstractC8323vk.m35194e(6, "An internal error occurred.");
+        BillingResult.Builder newBuilder6 = BillingResult.newBuilder();
+        newBuilder6.setResponseCode(5);
+        newBuilder6.setDebugMessage("SKU can't be null.");
+        newBuilder6.build();
+        BillingResult.Builder newBuilder7 = BillingResult.newBuilder();
+        newBuilder7.setResponseCode(0);
+        zzi = newBuilder7.build();
+        zzj = AbstractC8323vk.m35194e(-1, "Service connection is disconnected.");
+        zzk = AbstractC8323vk.m35194e(2, "Timeout communicating with service.");
+        zzl = AbstractC8323vk.m35194e(-2, "Client does not support subscriptions.");
+        zzm = AbstractC8323vk.m35194e(-2, "Client does not support subscriptions update.");
+        BillingResult.Builder newBuilder8 = BillingResult.newBuilder();
+        newBuilder8.setResponseCode(-2);
+        newBuilder8.setDebugMessage("Client does not support get purchase history.");
+        newBuilder8.build();
+        BillingResult.Builder newBuilder9 = BillingResult.newBuilder();
+        newBuilder9.setResponseCode(-2);
+        newBuilder9.setDebugMessage("Client does not support price change confirmation.");
+        zzn = newBuilder9.build();
+        zzo = AbstractC8323vk.m35194e(-2, "Play Store version installed does not support cross selling products.");
+        zzp = AbstractC8323vk.m35194e(-2, "Client does not support multi-item purchases.");
+        zzq = AbstractC8323vk.m35194e(-2, "Client does not support offer_id_token.");
+        zzr = AbstractC8323vk.m35194e(-2, "Client does not support ProductDetails.");
+        zzs = AbstractC8323vk.m35194e(-2, "Client does not support in-app messages.");
+        BillingResult.Builder newBuilder10 = BillingResult.newBuilder();
+        newBuilder10.setResponseCode(-2);
+        newBuilder10.setDebugMessage("Client does not support user choice billing.");
+        newBuilder10.build();
+        BillingResult.Builder newBuilder11 = BillingResult.newBuilder();
+        newBuilder11.setResponseCode(-2);
+        newBuilder11.setDebugMessage("Play Store version installed does not support external offer.");
+        zzt = newBuilder11.build();
+        zzu = AbstractC8323vk.m35194e(-2, "Play Store version installed does not support multi-item purchases with season pass in one cart.");
+        zzv = AbstractC8323vk.m35194e(-2, "Play Store version installed does not support querying AutoPay plan purchase.");
+        zzw = AbstractC8323vk.m35194e(-2, "Play Store version installed does not support including suspended subscriptions.");
+        zzx = AbstractC8323vk.m35194e(5, "Unknown feature");
+        zzy = AbstractC8323vk.m35194e(-2, "Play Store version installed does not support get billing config.");
+        zzz = AbstractC8323vk.m35194e(-2, "Query product details with serialized docid is not supported.");
+        zzA = AbstractC8323vk.m35194e(-2, "Play Store version installed does not support launching external offer flow.");
+        zzB = AbstractC8323vk.m35194e(4, "Item is unavailable for purchase.");
+        zzC = AbstractC8323vk.m35194e(-2, "Query product details with developer specified account is not supported.");
+        zzD = AbstractC8323vk.m35194e(-2, "Play Store version installed does not support alternative billing only.");
+        zzE = AbstractC8323vk.m35194e(5, "To use this API you must specify a PurchasesUpdateListener when initializing a BillingClient.");
+        zzF = AbstractC8323vk.m35194e(6, "An error occurred while retrieving billing override.");
+        BillingResult.Builder newBuilder12 = BillingResult.newBuilder();
+        newBuilder12.setResponseCode(-2);
+        newBuilder12.setDebugMessage("Play Store version installed does not support the provided billing program.");
+        newBuilder12.build();
+    }
+
+    public static BillingResult zza(int i, String str) {
+        return AbstractC8323vk.m35194e(i, str);
+    }
+}
