@@ -1,0 +1,163 @@
+.class public final LlK;
+.super LP32;
+.source "SourceFile"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function2;
+
+
+# instance fields
+.field public f:I
+
+.field public final synthetic g:LAK;
+
+
+# direct methods
+.method public constructor <init>(LAK;LyF;)V
+    .locals 0
+
+    iput-object p1, p0, LlK;->g:LAK;
+
+    const/4 p1, 0x2
+
+    invoke-direct {p0, p1, p2}, LP32;-><init>(ILyF;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final create(Ljava/lang/Object;LyF;)LyF;
+    .locals 1
+
+    new-instance p1, LlK;
+
+    iget-object v0, p0, LlK;->g:LAK;
+
+    invoke-direct {p1, v0, p2}, LlK;-><init>(LAK;LyF;)V
+
+    return-object p1
+.end method
+
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    check-cast p1, LSG;
+
+    check-cast p2, LyF;
+
+    invoke-virtual {p0, p1, p2}, LlK;->create(Ljava/lang/Object;LyF;)LyF;
+
+    move-result-object p1
+
+    check-cast p1, LlK;
+
+    sget-object p2, LTi2;->a:LTi2;
+
+    invoke-virtual {p1, p2}, LlK;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 6
+
+    sget-object v0, LTG;->a:LTG;
+
+    iget v1, p0, LlK;->f:I
+
+    sget-object v2, LTi2;->a:LTi2;
+
+    const/4 v3, 0x1
+
+    iget-object v4, p0, LlK;->g:LAK;
+
+    const/4 v5, 0x2
+
+    if-eqz v1, :cond_2
+
+    if-eq v1, v3, :cond_1
+
+    if-ne v1, v5, :cond_0
+
+    invoke-static {p1}, Luh0;->S(Ljava/lang/Object;)V
+
+    return-object v2
+
+    :cond_0
+    new-instance p1, Ljava/lang/IllegalStateException;
+
+    const-string v0, "call to \'resume\' before \'invoke\' with coroutine"
+
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+
+    :cond_1
+    invoke-static {p1}, Luh0;->S(Ljava/lang/Object;)V
+
+    goto :goto_1
+
+    :cond_2
+    invoke-static {p1}, Luh0;->S(Ljava/lang/Object;)V
+
+    iget-object p1, v4, LAK;->i:LTs;
+
+    iput v3, p0, LlK;->f:I
+
+    iget-object p1, p1, LTs;->c:Ljava/lang/Object;
+
+    check-cast p1, LQA;
+
+    invoke-virtual {p1, p0}, LnB0;->s(LyF;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    if-ne p1, v0, :cond_3
+
+    goto :goto_0
+
+    :cond_3
+    move-object p1, v2
+
+    :goto_0
+    if-ne p1, v0, :cond_4
+
+    goto :goto_2
+
+    :cond_4
+    :goto_1
+    invoke-virtual {v4}, LAK;->g()LVU1;
+
+    move-result-object p1
+
+    iget-object p1, p1, LVU1;->c:LfK;
+
+    const/4 v1, -0x1
+
+    invoke-static {p1, v1}, LC90;->m(Ly90;I)Ly90;
+
+    move-result-object p1
+
+    new-instance v1, LL9;
+
+    const/4 v3, 0x3
+
+    invoke-direct {v1, v4, v3}, LL9;-><init>(Ljava/lang/Object;I)V
+
+    iput v5, p0, LlK;->f:I
+
+    invoke-interface {p1, v1, p0}, Ly90;->collect(LA90;LyF;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    if-ne p1, v0, :cond_5
+
+    :goto_2
+    return-object v0
+
+    :cond_5
+    return-object v2
+.end method

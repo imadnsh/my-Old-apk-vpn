@@ -1,0 +1,127 @@
+.class public final LiL;
+.super LP32;
+.source "SourceFile"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function2;
+
+
+# instance fields
+.field public f:I
+
+.field public final synthetic g:LxM0;
+
+
+# direct methods
+.method public constructor <init>(LxM0;LyF;)V
+    .locals 0
+
+    iput-object p1, p0, LiL;->g:LxM0;
+
+    const/4 p1, 0x2
+
+    invoke-direct {p0, p1, p2}, LP32;-><init>(ILyF;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final create(Ljava/lang/Object;LyF;)LyF;
+    .locals 1
+
+    new-instance p1, LiL;
+
+    iget-object v0, p0, LiL;->g:LxM0;
+
+    invoke-direct {p1, v0, p2}, LiL;-><init>(LxM0;LyF;)V
+
+    return-object p1
+.end method
+
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    check-cast p1, LSG;
+
+    check-cast p2, LyF;
+
+    invoke-virtual {p0, p1, p2}, LiL;->create(Ljava/lang/Object;LyF;)LyF;
+
+    move-result-object p1
+
+    check-cast p1, LiL;
+
+    sget-object p2, LTi2;->a:LTi2;
+
+    invoke-virtual {p1, p2}, LiL;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 3
+
+    sget-object v0, LTG;->a:LTG;
+
+    iget v1, p0, LiL;->f:I
+
+    const/4 v2, 0x1
+
+    if-eqz v1, :cond_1
+
+    if-ne v1, v2, :cond_0
+
+    :try_start_0
+    invoke-static {p1}, Luh0;->S(Ljava/lang/Object;)V
+    :try_end_0
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :cond_0
+    new-instance p1, Ljava/lang/IllegalStateException;
+
+    const-string v0, "call to \'resume\' before \'invoke\' with coroutine"
+
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+
+    :cond_1
+    invoke-static {p1}, Luh0;->S(Ljava/lang/Object;)V
+
+    :try_start_1
+    iget-object p1, p0, LiL;->g:LxM0;
+
+    iget-object v1, p1, LxM0;->e:LzK0;
+
+    iget-object v1, v1, LzK0;->b:LLl1;
+
+    invoke-virtual {v1}, LLl1;->h()I
+
+    move-result v1
+
+    sub-int/2addr v1, v2
+
+    iput v2, p0, LiL;->f:I
+
+    invoke-static {p1, v1, p0}, LxM0;->f(LxM0;ILP32;)Ljava/lang/Object;
+
+    move-result-object p1
+    :try_end_1
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_1 .. :try_end_1} :catch_0
+
+    if-ne p1, v0, :cond_2
+
+    return-object v0
+
+    :catch_0
+    :cond_2
+    :goto_0
+    sget-object p1, LTi2;->a:LTi2;
+
+    return-object p1
+.end method
